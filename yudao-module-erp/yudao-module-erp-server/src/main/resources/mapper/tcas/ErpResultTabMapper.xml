@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.tcas.ErpResultTabMapper">
+
+
+    <select id="selectResultTabData" parameterType="String" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.tcas.ErpChipTestDataDO">
+        SELECT * FROM ( ${sql} ) AS R
+        <where>
+            <if test="startTime != '' and endTime != ''">and  R.start_time BETWEEN #{startTime} and #{endTime}</if>
+            <if test="productCode != null and productCode != ''">and  R.product_code =#{productCode}</if>
+            <if test="rcardNoList != null and rcardNoList.size > 0">
+                and R.rcard_no IN
+                <foreach item="item" index="index" collection="rcardNoList" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        order by R.rcard_no,R.start_time
+    </select>
+</mapper>

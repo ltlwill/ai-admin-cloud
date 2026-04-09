@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.projectevaluation.ProjectEvaluationMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <select id="selectListForRdTptViewOld" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.projectevaluation.ProjectEvaluationDO">
+        SELECT t1.*
+        FROM
+            erp_project_evaluation t1
+            JOIN erp_sale_opportunity t2 ON t1.`code` = t2.`code`
+        WHERE
+          t1.`status` = 0
+          AND t1.deleted = 0
+          AND t2.`status` = 0
+          AND t2.deleted = 0
+          AND t2.termination_status = 0
+          AND t1.create_time &gt;= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+        ORDER BY ID DESC
+        LIMIT 10000
+    </select>
+
+    <select id="selectListForRdTptView" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.projectevaluation.ProjectEvaluationDO">
+        SELECT t1.*
+        FROM
+            erp_project_evaluation t1
+                JOIN erp_sale_opportunity t2 ON t1.`code` = t2.`code`
+        WHERE
+          t1.`status` = 0
+          AND t1.deleted = 0
+          AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`status` = 0))
+          AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`deleted` = 0))
+          AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`termination_status` = 0))
+          AND (t1.source_type &lt;&gt; 2 or (t1.source_type = 2 AND (t1.business_leader_id IS not null or t1.project_manager_id is not null
+            or t1.senior_rd_id is not null or t1.plm_user_id is not null or t1.designer_id is not null or t1.spec_doc_user_id is not null
+            or t1.mech_designer_id is not null or t1.software_user_id is not null or t1.electronic_user_id is not null
+            or t1.material_Set_Person_Id is not null or t1.order_Creator_Id is not null or t1.sample_producer_id is not null
+            or t1.seller_id is not null or t1.big_order_user_id is not null)))
+          AND t1.create_time &gt;= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+
+          <if test="stageName != null and stageName == 'T1-T2'">
+            AND t1.create_time is not null <!-- TODO: crm未同步立项时间，暂时以数据库创建时间来算 -->
+            AND t1.opt_design_complete_time is null and t1.mech_design_complete_time is null and t1.material_Set_Time is null
+              and t1.sample_produce_complete_time is null and t1.sell_complete_time is null
+          </if>
+          <if test="stageName != null and stageName == 'T2-T3'">
+            AND t1.create_time is not null and (t1.opt_design_complete_time is null
+               or (t1.opt_design_complete_time is not null
+                 and t1.mech_design_complete_time is null and t1.material_Set_Time is null
+                 and t1.sample_produce_complete_time is null and t1.sell_complete_time is null))
+          </if>
+          <if test="stageName != null and stageName == 'T3-T4'">
+            AND t1.opt_design_complete_time is not null and (t1.mech_design_complete_time is null
+              or (t1.mech_design_complete_time is not null
+                and t1.material_Set_Time is null and t1.sample_produce_complete_time is null and t1.sell_complete_time is null))
+          </if>
+          <if test="stageName != null and stageName == 'T4-T5'">
+            AND t1.mech_design_complete_time is not null and (t1.material_Set_Time is null
+              or (t1.material_Set_Time is not null
+                and t1.sample_produce_complete_time is null and t1.sell_complete_time is null))
+          </if>
+          <if test="stageName != null and stageName == 'T5-T6'">
+            AND t1.material_Set_Time is not null and (t1.sample_produce_complete_time is null
+              or (t1.sample_produce_complete_time is not null
+                and t1.sell_complete_time is null))
+          </if>
+          <if test="stageName != null and stageName == 'T6-T7'">
+            AND t1.sample_produce_complete_time is not null and (t1.sell_complete_time is null or t1.sell_complete_time is not null)
+          </if>
+        ORDER BY ID DESC
+            LIMIT 10000
+    </select>
+
+    <select id="selectListForRdTptViewV2" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.projectevaluation.ProjectEvaluationDO">
+        SELECT t1.*
+        FROM
+        erp_project_evaluation t1
+        JOIN erp_sale_opportunity t2 ON t1.`code` = t2.`code`
+        WHERE
+        t1.`status` = 0
+        AND t1.deleted = 0
+        AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`status` = 0))
+        AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`deleted` = 0))
+        AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`termination_status` = 0))
+        AND (t1.source_type &lt;&gt; 2 or (t1.source_type = 2 AND (t1.business_leader_id IS not null or t1.project_manager_id is not null
+        or t1.senior_rd_id is not null or t1.plm_user_id is not null or t1.designer_id is not null or t1.spec_doc_user_id is not null
+        or t1.mech_designer_id is not null or t1.software_user_id is not null or t1.electronic_user_id is not null
+        or t1.material_Set_Person_Id is not null or t1.order_Creator_Id is not null or t1.sample_producer_id is not null
+        or t1.seller_id is not null or t1.big_order_user_id is not null)))
+        AND t1.create_time &gt;= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+
+        <if test="stageName != null and stageName == 'T1-T2'">
+            AND t1.create_time is not null <!-- TODO: crm未同步立项时间，暂时以数据库创建时间来算 -->
+            AND (t1.opt_design_complete_time is null or
+                 (t1.opt_design_complete_time is not null and t1.mech_design_complete_time is null and t1.material_Set_Time is null
+                    and t1.sample_produce_complete_time is null and t1.sell_complete_time is null and t1.big_order_complete_time is null))
+        </if>
+        <if test="stageName != null and stageName == 'T2-T3'">
+            AND t1.opt_design_complete_time is not null and (t1.mech_design_complete_time is null
+                or (t1.mech_design_complete_time is not null
+                    and t1.material_Set_Time is null and t1.sample_produce_complete_time is null and t1.sell_complete_time is null
+                    and t1.big_order_complete_time is null))
+        </if>
+        <if test="stageName != null and stageName == 'T3-T4'">
+            AND t1.mech_design_complete_time is not null and (t1.material_Set_Time is null
+                or (t1.material_Set_Time is not null and t1.sample_produce_complete_time is null and t1.sell_complete_time is null
+                    and t1.big_order_complete_time is null))
+        </if>
+        <if test="stageName != null and stageName == 'T4-T5'">
+            AND t1.material_Set_Time is not null and (t1.sample_produce_complete_time is null
+                or (t1.sample_produce_complete_time is not null
+                    and t1.sample_produce_complete_time is null and t1.sell_complete_time is null and t1.big_order_complete_time is null))
+        </if>
+        <if test="stageName != null and stageName == 'T5-T6'">
+            AND t1.sample_produce_complete_time is not null and (t1.sell_complete_time is null
+                or (t1.sell_complete_time is not null
+                    and t1.big_order_complete_time is null))
+        </if>
+        <if test="stageName != null and stageName == 'T6-T7'">
+            AND t1.sell_complete_time is not null and (t1.big_order_complete_time is null or t1.big_order_complete_time is not null)
+        </if>
+        ORDER BY ID DESC
+        LIMIT 10000
+    </select>
+
+    <select id="selectListForRdTptViewV3" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.projectevaluation.ProjectEvaluationDO">
+        SELECT t1.*
+        FROM
+        erp_project_evaluation t1
+        JOIN erp_sale_opportunity t2 ON t1.`code` = t2.`code`
+        WHERE
+        t1.`status` = 0
+        AND t1.deleted = 0
+        AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`status` = 0))
+        AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`deleted` = 0))
+        AND (t1.source_type = 2 or (t1.source_type &lt;&gt; 2 and t2.`termination_status` = 0))
+        AND (t1.source_type &lt;&gt; 2 or (t1.source_type = 2 AND (t1.business_leader_id IS not null or t1.project_manager_id is not null
+        or t1.senior_rd_id is not null or t1.plm_user_id is not null or t1.designer_id is not null or t1.spec_doc_user_id is not null
+        or t1.mech_designer_id is not null or t1.software_user_id is not null or t1.electronic_user_id is not null
+        or t1.material_Set_Person_Id is not null or t1.order_Creator_Id is not null or t1.sample_producer_id is not null
+        or t1.seller_id is not null or t1.big_order_user_id is not null)))
+        AND t1.create_time &gt;= DATE_SUB(NOW(), INTERVAL 1 YEAR)
+
+        <if test="stageName != null and stageName == 'T1-T2'">
+            and (t1.create_time is not null) <!-- TODO: crm未同步立项时间，暂时以数据库创建时间来算 -->
+            and (t1.mech_design_complete_time is null and t1.material_Set_Time is null
+                and t1.sample_produce_complete_time is null and t1.sell_complete_time is null and t1.big_order_complete_time is null)
+        </if>
+        <if test="stageName != null and stageName == 'T2-T3'">
+            and (t1.opt_design_complete_time is not null)
+            and (t1.material_Set_Time is null and t1.sample_produce_complete_time is null and t1.sell_complete_time is null
+                and t1.big_order_complete_time is null)
+        </if>
+        <if test="stageName != null and stageName == 'T3-T4'">
+            and (t1.opt_design_complete_time is not null and t1.mech_design_complete_time is not null)
+            and (t1.sample_produce_complete_time is null and t1.sell_complete_time is null
+                and t1.big_order_complete_time is null)
+        </if>
+        <if test="stageName != null and stageName == 'T4-T5'">
+            and (t1.opt_design_complete_time is not null and t1.mech_design_complete_time is not null and t1.material_Set_Time is not null)
+            and (t1.sell_complete_time is null and t1.big_order_complete_time is null)
+        </if>
+        <if test="stageName != null and stageName == 'T5-T6'">
+            and (t1.opt_design_complete_time is not null and t1.mech_design_complete_time is not null and t1.material_Set_Time is not null
+                and t1.sample_produce_complete_time is not null)
+            and (t1.big_order_complete_time is null)
+        </if>
+        <if test="stageName != null and stageName == 'T6-T7'">
+            and (t1.opt_design_complete_time is not null and t1.mech_design_complete_time is not null and t1.material_Set_Time is not null
+                and t1.sample_produce_complete_time is not null and t1.sell_complete_time is not null)
+            and (t1.big_order_complete_time is null or t1.big_order_complete_time is not null)
+        </if>
+        ORDER BY ID DESC
+        LIMIT 10000
+    </select>
+
+    <update id="resetColumnsInfo">
+        update erp_project_evaluation
+        set
+        <foreach item="colName" index="index" collection="columns" open="" separator="," close="">
+            ${colName} = null
+        </foreach>
+        where id = #{id}
+    </update>
+
+    <select id="selectUpgradeProjectIds" resultType="long">
+        SELECT
+            id
+        FROM
+            erp_project_evaluation
+        WHERE
+            `status` = 0
+          AND deleted = 0
+    </select>
+</mapper>

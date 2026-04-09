@@ -1,0 +1,1 @@
+docker build -t xinghan-server:1.0 .

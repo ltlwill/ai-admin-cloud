@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.tcas.ErpWipRcardProfileMapper">
+    <resultMap id="ErpWipRcardProfileDOMap" type="cn.iocoder.yudao.module.erp.dal.dataobject.tcas.ErpWipRcardProfileDO">
+        <result column="rcard_no" property="rcardNo" jdbcType="VARCHAR"/>
+        <result column="order_no" property="orderNo" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="selectWipRcardProfileList"  parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipRateReqVO"   resultMap="ErpWipRcardProfileDOMap">
+        select  rcard_no,order_no from wip_rcard_profile
+        <where>
+            <if test="startTime != null and endTime != null">
+--                 and create_time BETWEEN #{startTime} and #{endTime}
+                and create_time &gt;= #{startTime} and create_time &lt; #{endTime}
+            </if>
+            <if test="order_no != null and order_no != ''">
+                and order_no =#{orderNo}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectWipRcardProfileListByRcardNo" parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipRateReqVO"    resultMap="ErpWipRcardProfileDOMap">
+        select  rcard_no,order_no from wip_rcard_profile
+        <where>
+            <if test="startTime != null and endTime != null">
+--                 and create_time BETWEEN #{startTime} and #{endTime}
+                and create_time &gt;= #{startTime} and create_time &lt; #{endTime}
+            </if>
+            <if test="rcardNoList != null and rcardNoList.size > 0">
+                and rcard_no IN
+                <foreach item="item" index="index" collection="rcardNoList" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

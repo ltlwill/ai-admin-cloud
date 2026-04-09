@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.rmamaterialdetail.RmaMaterialDetailMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+    <select id="getRmaMaterialDetailflowPage" resultType="cn.iocoder.yudao.module.erp.controller.admin.rmamaterialdetail.vo.RmaMaterialDetailflowRespVO"
+         parameterType="cn.iocoder.yudao.module.erp.controller.admin.rmamaterialdetail.vo.RmaMaterialDetailPageReqVO">
+            select id,rcard_no,crm_rma_no,issue_description,
+            is_accept,accept_opinion,accept_time,exception_reason,
+            handle_type,quality_status,main_reason,handle_time,handle_method,
+            produce_status,complete_time,produce_step,
+            warehouse_status,produce_step,
+            product_sn,failed_workstation,customer_material_no,
+            customer_material_desc,customer_machine_sn,problem_search_key,
+            problem_desc,is_expired,storage_location
+            from erp_rma_material_detail
+            <where>
+               deleted = 0
+               <if test="pageReqVO.rcardNo != null and pageReqVO.rcardNo != ''">
+                   and rcard_no = #{pageReqVO.rcardNo}
+               </if>
+               <if test="pageReqVO.crmRmaNo != null and pageReqVO.crmRmaNo != ''">
+                   and crm_rma_no = #{pageReqVO.crmRmaNo}
+               </if>
+               <if test="pageReqVO.isAccept != null and pageReqVO.isAccept != ''">
+                   and is_accept = #{pageReqVO.isAccept}
+               </if>
+               <if test="pageReqVO.qualityStatus != null and pageReqVO.qualityStatus != ''">
+                   and quality_status = #{pageReqVO.qualityStatus}
+               </if>
+               <if test="pageReqVO.produceStatus != null and pageReqVO.produceStatus != ''">
+                   and produce_status = #{pageReqVO.produceStatus}
+               </if>
+               <if test="pageReqVO.warehouseStatus != null and pageReqVO.warehouseStatus != ''">
+                   and warehouse_status = #{pageReqVO.warehouseStatus}
+               </if>
+               <if test="pageReqVO.productSn != null and pageReqVO.productSn != ''">
+                   and product_sn = #{pageReqVO.productSn}
+               </if>
+            </where>
+            order by id desc
+            limit #{pageReqVO.offset}, #{pageReqVO.pageSize}
+    </select>
+
+    <select id="getRmaMaterialDetailByRmaNo" resultType="cn.iocoder.yudao.module.erp.controller.admin.rmamaterialdetail.vo.RmaMaterialDetailflowRespVO">
+        select id,rcard_no,crm_rma_no,issue_description,
+               is_accept,accept_opinion,accept_time,exception_reason,
+               handle_type,quality_status,main_reason,handle_time,handle_method,
+               produce_status,complete_time,produce_step,
+               warehouse_status,produce_step,
+               product_sn,failed_workstation,customer_material_no,
+               customer_material_desc,customer_machine_sn,problem_search_key,
+               problem_desc,is_expired,storage_location
+        from erp_rma_material_detail
+        where deleted = 0 and crm_rma_no = #{rmaNo} order by id desc
+    </select>
+
+    <select id="getRmaMaterialDetailflowCount" resultType="Long" parameterType="cn.iocoder.yudao.module.erp.controller.admin.rmamaterialdetail.vo.RmaMaterialDetailPageReqVO">
+        select count(*)
+        from erp_rma_material_detail
+        <where>
+            deleted = 0
+            <if test="pageReqVO.rcardNo != null and pageReqVO.rcardNo != ''">
+                and rcard_no = #{pageReqVO.rcardNo}
+            </if>
+            <if test="pageReqVO.crmRmaNo != null and pageReqVO.crmRmaNo != ''">
+                and crm_rma_no = #{pageReqVO.crmRmaNo}
+            </if>
+            <if test="pageReqVO.isAccept != null and pageReqVO.isAccept != ''">
+                and is_accept = #{pageReqVO.isAccept}
+            </if>
+            <if test="pageReqVO.qualityStatus != null and pageReqVO.qualityStatus != ''">
+                and quality_status = #{pageReqVO.qualityStatus}
+            </if>
+            <if test="pageReqVO.produceStatus != null and pageReqVO.produceStatus != ''">
+                and produce_status = #{pageReqVO.produceStatus}
+            </if>
+            <if test="pageReqVO.warehouseStatus != null and pageReqVO.warehouseStatus != ''">
+                and warehouse_status = #{pageReqVO.warehouseStatus}
+            </if>
+            <if test="pageReqVO.productSn != null and pageReqVO.productSn != ''">
+                and product_sn = #{pageReqVO.productSn}
+            </if>
+        </where>
+
+    </select>
+
+    <select id="selectLastHundred" resultType="cn.iocoder.yudao.module.erp.controller.admin.rmamaterialdetail.vo.RmaMaterialDetailInfoRespVO">
+        select id,rcard_no,product_sn,crm_rma_no,is_accept,accept_time
+        from erp_rma_material_detail
+        where deleted = 0
+        and is_accept in ('Y','W')
+        order by accept_time desc
+        limit 100
+    </select>
+
+    <select id="selectMaterialDetail" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.rmamaterialdetail.RmaMaterialDetailDO">
+        select * from erp_rma_material_detail where deleted = 0 and warehouse_status is null
+    </select>
+
+    <select id="selectProduceUnAcceptDetails" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.rmamaterialdetail.RmaMaterialDetailDO">
+        select * from erp_rma_material_detail where deleted = 0 and (produce_status is null or produce_status = 'N')
+    </select>
+
+    <select id="getWarehouseSnMaterialDetail" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.rmamaterialdetail.RmaMaterialDetailDO">
+        select * from erp_rma_material_detail where deleted = 0 and (warehouse_status is null or warehouse_status = 'N')
+    </select>
+
+</mapper>

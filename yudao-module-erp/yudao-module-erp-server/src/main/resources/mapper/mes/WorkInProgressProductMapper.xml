@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.postresql.mes.WorkInProgressProductMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <select id="selectPrevBatchNo" resultType="string">
+        select min(batch_no) as batch_no from erp_mes_work_in_process_product
+    </select>
+
+<!--    获取在制品wip信息汇总-->
+    <select id="summaryWip" resultType="cn.iocoder.yudao.module.erp.controller.admin.mes.vo.WipSummaryRespVO">
+        SELECT T1.*,
+        COALESCE ( T2.chip_channels, 0 ) AS chipChannels,
+        COALESCE ( T2.chip_channels, 0 )*T1.wip  chipChannelsAll
+        FROM(SELECT
+        t1.workline_Desc AS workLineDesc,
+        t1.material_code AS materialCode,
+        t1.material_Model AS materialModel,
+        count(t1.workline_Desc) wip,
+        SUM(CASE WHEN t1.procedure_Code = 'B4ATVS' THEN 1 ELSE 0 END) AS atv,
+        SUM(CASE WHEN t1.procedure_Code = 'B4DATE' THEN 1 ELSE 0 END) AS datacon,
+        SUM(CASE WHEN t1.procedure_Code = 'B4FACS' THEN 1 ELSE 0 END) AS fac,
+        SUM(CASE WHEN t1.procedure_Code = 'B4GXOH' THEN 1 ELSE 0 END) AS ofc,
+        SUM(CASE WHEN t1.procedure_Code = 'B4FOLS' THEN 1 ELSE 0 END) AS fl,
+        SUM(CASE WHEN t1.procedure_Code = 'B4MIRS' THEN 1 ELSE 0 END) AS mirror,
+        SUM(CASE WHEN t1.procedure_Code = 'B4PC1ST' THEN 1 ELSE 0 END) AS pc1St,
+        SUM(CASE WHEN t1.procedure_Code = 'B4PC1' THEN 1 ELSE 0 END) AS pc1,
+        SUM(CASE WHEN t1.procedure_Code = 'B4BURS' THEN 1 ELSE 0 END) AS b4burs,
+        SUM(CASE WHEN t1.procedure_Code = 'B4LEHE' THEN 1 ELSE 0 END) AS lehe,
+        SUM(CASE WHEN t1.procedure_Code = 'B4AGGS' THEN 1 ELSE 0 END) AS aggs,
+        SUM(CASE WHEN t1.procedure_Code = 'B4AGES' THEN 1 ELSE 0 END) AS ages,
+        SUM(CASE WHEN t1.procedure_Code = 'B4PC3ST' THEN 1 ELSE 0 END) AS pc3St,
+        SUM(CASE WHEN t1.procedure_Code = 'B4PC3' THEN 1 ELSE 0 END) AS pc3,
+        SUM(CASE WHEN t1.procedure_Code = 'B4ISTE' THEN 1 ELSE 0 END) AS isTe,
+        SUM(CASE WHEN t1.procedure_Code = 'B4PAKE' THEN 1 ELSE 0 END) AS pake,
+        SUM(CASE WHEN t1.route_state = 'ASSIGN' AND t1.product_State != 'DEFECT' THEN 1 ELSE 0 END) AS returnFlow,
+        SUM(CASE WHEN t1.product_State = 'DEFECT' THEN 1 ELSE 0 END) AS repairRoom
+        FROM
+        erp_mes_work_in_process_product t1
+        LEFT JOIN
+        erp_produce_line t2 ON t1.workline_Desc = t2.`code`
+        WHERE t1.workline_Code IN ('Automation-1','Automation-2','B4L3')
+        <if test="materialCode != null">
+            AND t1.material_code LIKE concat('%', #{materialCode}, '%')
+        </if>
+        <if test="materialModel != null">
+            AND t1.material_Model LIKE concat('%', #{materialModel}, '%')
+        </if>
+        <if test="produceLineId != null">
+            AND t2. id = #{produceLineId}
+        </if>
+        GROUP BY
+        t1.workline_Desc,
+        t1.material_code,
+        t1.material_Model) T1
+        LEFT JOIN
+        erp_product T2 ON T1.materialCode = material_code
+    </select>
+
+    <delete id="deleteByBatchNo">
+        DELETE FROM erp_mes_work_in_process_product WHERE batch_no = #{batchNo}
+    </delete>
+
+    <update id="updateStatusByBatchNo">
+        update erp_mes_work_in_process_product set status = #{status} WHERE batch_no = #{batchNo}
+    </update>
+</mapper>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.tcas.ErpChipFailRecordMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+
+
+    <select id="selectChipFailRecordList" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.tcas.ErpChipFailRecordDO"
+            parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipRateReqVO">
+        select * from erp_chip_fail_record
+        <where>
+            1=1
+            <if test="startTime != null and endTime != null">
+                and work_time BETWEEN #{startTime} and #{endTime}
+            </if>
+            <if test="productCode != null and productCode != ''">
+                and product_code LIKE CONCAT('%', #{productCode}, '%')
+            </if>
+            <if test="orderNo != null and orderNo != ''">
+                and order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+        </where>
+    </select>
+
+
+
+
+    <select id="selectChipFailRecordPage" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.tcas.ErpChipFailRecordDO"
+            parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipRateReqVO">
+
+        select * from (
+        select  product_code,order_no,chips_per_device_num,sum(pc1_device_count) as pc1_device_count,sum(pc3_device_count) as pc3_device_count,sum(pc1_chip_fail_num) as pc1_chip_fail_num,sum(pc3_chip_fail_num) as pc3_chip_fail_num
+        from erp_chip_fail_record
+        <where>
+            1=1
+            <if test="startTime != null and endTime != null">
+                and work_time BETWEEN #{startTime} and #{endTime}
+            </if>
+            <if test="productCode != null and productCode != ''">
+                and product_code LIKE CONCAT('%', #{productCode}, '%')
+            </if>
+            <if test="orderNo != null and orderNo != ''">
+                and order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+
+        </where>
+        GROUP BY product_code,order_no,chips_per_device_num
+        order by product_code,order_no
+        ) AS A
+        where (A.pc1_device_count != 0 and A.pc3_device_count != 0)
+        OR (A.pc1_device_count != 0 AND A.pc3_device_count = 0)
+        OR (A.pc1_device_count = 0 AND A.pc3_device_count != 0)
+        limit #{offset}, #{pageSize}
+    </select>
+
+
+    <select id="selectChipFailRecordPageCount"   parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipRateReqVO"
+            resultType="cn.iocoder.yudao.module.erp.dal.dataobject.tcas.ErpChipFailRecordDO">
+        select * from (
+        select  product_code,order_no,chips_per_device_num,sum(pc1_device_count) as pc1_device_count,sum(pc3_device_count) as pc3_device_count,sum(pc1_chip_fail_num) as pc1_chip_fail_num,sum(pc3_chip_fail_num) as pc3_chip_fail_num
+        from erp_chip_fail_record
+        <where>
+            1=1
+            <if test="startTime != null and endTime != null">
+                and work_time BETWEEN #{startTime} and #{endTime}
+            </if>
+            <if test="productCode != null and productCode != ''">
+                and product_code LIKE CONCAT('%', #{productCode}, '%')
+            </if>
+            <if test="orderNo != null and orderNo != ''">
+                and order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+        </where>
+        GROUP BY product_code,order_no,chips_per_device_num
+        ) AS A
+        where  (A.pc1_device_count != 0 and A.pc3_device_count != 0)
+        OR (A.pc1_device_count != 0 AND A.pc3_device_count = 0)
+        OR (A.pc1_device_count = 0 AND A.pc3_device_count != 0)
+    </select>
+
+    <delete id="deleteByWorkDay" parameterType="string">
+        DELETE FROM erp_chip_fail_record WHERE DATE_FORMAT( work_time, '%Y-%m-%d' ) = #{workDay}
+    </delete>
+
+</mapper>

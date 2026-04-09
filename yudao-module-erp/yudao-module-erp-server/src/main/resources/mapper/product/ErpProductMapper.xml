@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.product.ErpProductMapper">
+
+    <!-- 表字段 -->
+    <sql id="baseColumns">
+        t1.id AS id <!-- 产品编号 -->
+        , t1.name AS name <!-- 物料名称 -->
+        , t1.bar_code AS barCode <!-- 产品条码 -->
+        , t1.category_id AS categoryId <!-- 产品分类编号 -->
+        , t1.unit_id AS unitId <!-- 单位编号 -->
+        , t1.status AS status <!-- 产品状态 -->
+        , t1.standard AS standard <!-- 规格型号 -->
+        , t1.remark AS remark <!-- 产品备注 -->
+        , t1.expiry_day AS expiryDay <!-- 保质期天数 -->
+        , t1.weight AS weight <!-- 基础重量（kg） -->
+        , t1.purchase_price AS purchasePrice <!-- 采购价格，单位：元 -->
+        , t1.sale_price AS salePrice <!-- 销售价格，单位：元 -->
+        , t1.min_price AS minPrice <!-- 最低价格，单位：元 -->
+        , t1.creator AS creator <!-- 创建者 -->
+        , t1.create_time AS createTime <!-- 创建时间 -->
+        , t1.updater AS updater <!-- 更新者 -->
+        , t1.update_time AS updateTime <!-- 更新时间 -->
+        , t1.deleted AS deleted <!-- 是否删除 -->
+        , t1.tenant_id AS tenantId <!-- 租户编号 -->
+        , t1.material_code AS materialCode <!-- 物料编码 -->
+        , t1.chip_channels AS chipChannels <!-- 芯片路数 -->
+        , t1.shell_type AS shellType <!-- 壳体类型 -->
+        , t1.workshop AS workshop <!-- 车间 -->
+        , t1.chip_type AS chipType <!-- 芯片类型 -->
+        , t1.series AS series <!-- 系列 -->
+        , t1.product_series AS productSeries <!-- 产品系列 -->
+    </sql>
+
+    <!-- 字段映射 -->
+    <resultMap type="cn.iocoder.yudao.module.erp.controller.admin.product.vo.product.ErpProductRespVO" id="erpProductMap">
+        <result property="id" column="id" />
+        <result property="name" column="name" />
+        <result property="barCode" column="bar_code" />
+        <result property="categoryId" column="category_id" />
+        <result property="unitId" column="unit_id" />
+        <result property="status" column="status" />
+        <result property="standard" column="standard" />
+        <result property="remark" column="remark" />
+        <result property="expiryDay" column="expiry_day" />
+        <result property="weight" column="weight" />
+        <result property="purchasePrice" column="purchase_price" />
+        <result property="salePrice" column="sale_price" />
+        <result property="minPrice" column="min_price" />
+<!--        <result property="creator" column="creator" />-->
+        <result property="createTime" column="create_time" />
+<!--        <result property="updater" column="updater" />-->
+<!--        <result property="updateTime" column="update_time" />-->
+<!--        <result property="deleted" column="deleted" />-->
+<!--        <result property="tenantId" column="tenant_id" />-->
+        <result property="materialCode" column="material_code" />
+        <result property="chipChannels" column="chip_channels" />
+        <result property="shellType" column="shell_type" />
+        <result property="workshop" column="workshop" />
+        <result property="chipType" column="chip_type" />
+        <result property="series" column="series" />
+        <result property="productSeries" column="product_series" />
+    </resultMap>
+
+    <!-- where 标签 -->
+    <sql id="where"> WHERE 1 = 1 </sql>
+
+    <!-- 根据id查询 -->
+    <select id="getById" resultType="cn.iocoder.yudao.module.erp.controller.admin.product.vo.product.ErpProductRespVO">
+        SELECT
+        <include refid="baseColumns"/>
+        <!-- 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,-->
+        FROM
+        erp_product AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        <!-- LEFT JOIN TABLE_NAME ON  -->
+        WHERE
+        t1.id = #{id}
+    </select>
+
+</mapper>

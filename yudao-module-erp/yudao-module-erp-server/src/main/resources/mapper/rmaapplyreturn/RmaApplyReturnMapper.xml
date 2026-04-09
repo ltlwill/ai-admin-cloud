@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.rmaapplyreturn.RmaApplyReturnMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+
+    <select id="getRmaNoList" resultType="String">
+        SELECT crm_rma_no FROM erp_rma_apply_return where deleted = 0 order by create_time desc limit 1000
+    </select>
+
+    <update id="batchUpdateRmaApplyReturnTechInfo" parameterType="cn.iocoder.yudao.module.erp.controller.admin.rmaanalysisconfig.vo.RmaAnalysisConfigSaveReqVO">
+        UPDATE erp_rma_apply_return
+        SET tech_leader_id = #{techLeaderId}, tech_leader_name = #{techLeaderName}
+        WHERE analysis_cfg_id = #{id}
+    </update>
+
+    <update id="batchUpdateRmaApplyReturnSaleInfo" parameterType="cn.iocoder.yudao.module.erp.controller.admin.rmacustomerinfo.vo.RmaCustomerInfoSaveReqVO">
+        UPDATE erp_rma_apply_return
+        SET sales_leader_id = #{salerId}, sales_leader_name = #{salerName}
+        WHERE customer_cfg_id = #{id}
+    </update>
+
+    <select id="statisticsByReturnType" resultType="java.util.Map" parameterType="string">
+        SELECT
+            customer_return_type as title,
+            count(*) as value
+        FROM
+            erp_rma_apply_return
+        WHERE
+            deleted = 0
+          AND `status` = 0
+          AND customer_code = #{customerCode}
+        GROUP BY
+            customer_return_type
+    </select>
+
+    <select id="statisticsByReturnStatus" resultType="java.util.Map" parameterType="string">
+        SELECT
+            title,
+            count( title ) as value
+        FROM
+            (
+                SELECT
+                    CASE verify
+                        WHEN 0 THEN
+                            '待申请'
+                        WHEN 1 THEN
+                            '待审核'
+                        WHEN 2 THEN
+                            '已通过'
+                        WHEN 3 THEN
+                            '不通过'
+                        END title,
+                    verify
+                FROM
+                    erp_rma_apply_return
+                WHERE
+                    deleted = 0
+                  AND `status` = 0
+                  AND customer_code = #{customerCode}
+            ) a
+        GROUP BY
+            title, verify
+        ORDER BY
+            verify ASC
+    </select>
+
+    <select id="statisticsByReturnSnStatus" resultType="java.util.Map" parameterType="string">
+        SELECT
+            title,
+            count( title ) as value
+        FROM
+            (
+            SELECT
+            CASE t1.verify
+                WHEN
+                0 THEN
+                '待申请'
+                WHEN 1 THEN
+                '待审核'
+                WHEN 2 THEN
+                '已通过'
+                WHEN 3 THEN
+                '不通过'
+            END title,
+            t1.verify
+            FROM
+                erp_rma_apply_return t1 join erp_rma_material_detail t2 on t1.crm_rma_no = t2.crm_rma_no
+            WHERE
+                t1.deleted = 0
+                AND t1.`status` = 0
+                AND t2.deleted = 0
+                AND t1.customer_code = #{customerCode}
+            ) t
+        GROUP BY
+            title, verify
+        ORDER BY
+            verify ASC
+    </select>
+</mapper>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.postresql.mes.PackageBatchMapper">
+
+    <resultMap id="BaseResultMap" type="cn.iocoder.yudao.module.erp.dal.dataobject.mes.PackageBatch">
+            <id property="id" column="id" jdbcType="INTEGER"/>
+            <result property="serialNo" column="SerialNo" jdbcType="VARCHAR"/>
+            <result property="orderNo" column="OrderNo" jdbcType="VARCHAR"/>
+            <result property="batchNo" column="BatchNo" jdbcType="VARCHAR"/>
+            <result property="materialModel" column="MaterialModel" jdbcType="VARCHAR"/>
+            <result property="productCode" column="ProductCode" jdbcType="VARCHAR"/>
+            <result property="station" column="Station" jdbcType="VARCHAR"/>
+            <result property="stated" column="Stated" jdbcType="VARCHAR"/>
+            <result property="customerCode" column="CustomerCode" jdbcType="VARCHAR"/>
+            <result property="createTime" column="CreateTime" jdbcType="TIMESTAMP"/>
+            <result property="modifyTime" column="ModifyTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,SerialNo,OrderNo,
+        BatchNo,MaterialModel,ProductCode,
+        Station,Stated,CustomerCode,
+        CreateTime,ModifyTime
+    </sql>
+
+    <insert id="ignoreInsertList">
+        insert into package_batch(`SerialNo`,`OrderNo`,`BatchNo`,`MaterialModel`,`ProductCode`,`Station`,`Stated`,`CustomerCode`,`CreateTime`)
+        values
+            <foreach collection="data" item="item" index="index" separator=",">
+                (#{item.serialNo},#{item.orderNo},#{item.batchNo},#{item.materialModel},#{item.productCode},#{item.station},#{item.stated},#{item.customerCode},#{item.createTime})
+            </foreach>
+    </insert>
+
+   <!-- <update id="updateList">
+        update package_batch set `Stated` =#{},`CustomerCode` =#{},`ModifyTime`=#{}
+        where SerialNo =#{} and Station=#{} and BatchNo =#{}
+    </update>-->
+
+
+    <select id="getSnPackageStatus" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.mes.PackageBatch" >
+        select * from package_batch
+        <where>
+           SerialNo IN
+           <foreach item="item" index="index" collection="snList" open="(" separator="," close=")">
+               #{item}
+           </foreach>
+        </where>
+    </select>
+</mapper>

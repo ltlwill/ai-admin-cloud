@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.tcas.ErpMasterMapper">
+    <resultMap id="MasterDOMap" type="cn.iocoder.yudao.module.erp.dal.dataobject.tcas.ErpMasterDO">
+        <result column="序列号" property="rcardNo" jdbcType="VARCHAR"/>
+        <result column="测试日期" property="testData" jdbcType="VARCHAR"/>
+        <result column="产品型号" property="productCode" jdbcType="VARCHAR"/>
+        <result column="测试工位" property="station" jdbcType="VARCHAR"/>
+        <result column="测试状态" property="state" jdbcType="VARCHAR"/>
+        <result column="SPEC_ID" property="specId" jdbcType="VARCHAR"/>
+        <result column="RESULT_TABLE_ID" property="resultTableId" jdbcType="VARCHAR"/>
+        <result column="CLASS" property="chipClass" jdbcType="VARCHAR"/>
+        <result column="Row_Flag" property="rowFlag" jdbcType="VARCHAR"/>
+        <result column="MOVE_FLAG" property="moveFlag" jdbcType="VARCHAR"/>
+        <result column="APP_VERSION" property="appVersion" jdbcType="VARCHAR"/>
+        <result column="AUTO_NA_FLAG" property="autoNaFlag" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <select id="selectMasterList" parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipFailRateReqVO" resultMap="MasterDOMap">
+        SELECT * FROM `test_master`
+        <where>
+            <if test="startTime != '' and endTime != ''">and 测试日期 BETWEEN #{startTime} and #{endTime}</if>
+<!--            <if test="startTime != '' and endTime != ''">and 测试日期 &gt;= #{startTime} and 测试日期 &lt; #{endTime}</if>-->
+            <if test="productCode != null and productCode != ''">and 产品型号 =#{productCode}</if>
+        </where>
+        order by 测试日期
+    </select>
+
+
+    <select id="selectMasterListByRcardNo" parameterType="cn.iocoder.yudao.module.erp.controller.admin.tcas.vo.ChipFailRateReqVO" resultMap="MasterDOMap">
+        SELECT * FROM `test_master`
+        <where>
+            <if test="startTime != '' and endTime != ''">and 测试日期 BETWEEN #{startTime} and #{endTime}</if>
+<!--            <if test="startTime != '' and endTime != ''">and 测试日期 &gt;= #{startTime} and 测试日期 &lt; #{endTime}</if>-->
+            <if test="productCode != null and productCode != ''">and 产品型号 =#{productCode}</if>
+            <if test="rcardNoList != null and rcardNoList.size > 0">
+               and rcard_no IN
+                <foreach item="item" index="index" collection="rcardNoList" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        order by 测试日期
+    </select>
+</mapper>

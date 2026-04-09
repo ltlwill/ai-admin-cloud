@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.system.dal.mysql.saleorder.SaleOrderMapper">
+
+    <!-- 表字段 -->
+    <sql id="baseColumns">
+        t1.id AS id <!-- 主键ID -->
+        , t1.serial_no AS serialNo <!-- 系统编号（唯一） -->
+        , t1.production_plan_no AS productionPlanNo <!-- 关联的生产计划单编号 -->
+        , t1.order_no AS orderNo <!-- 内部订单编号（唯一） -->
+        , t1.customer_name AS customerName <!-- 客户名称 -->
+        , t1.customer_code AS customerCode <!-- 客户代码（关联客户表） -->
+        , t1.customer_order_no AS customerOrderNo <!-- 客户原始订单号 -->
+        , t1.order_type AS orderType <!-- 下单类型：1-样品 2-量产 3-补单 -->
+        , t1.material_code AS materialCode <!-- 物料编码（关联物料表） -->
+        , t1.material_name AS materialName <!-- 物料名称 -->
+        , t1.spec_model AS specModel <!-- 规格型号描述 -->
+        , t1.unit AS unit <!-- 计量单位（如：Pcs、个） -->
+        , t1.shipment_notes AS shipmentNotes <!-- 出货特殊要求备注 -->
+        , t1.order_qty AS orderQty <!-- 客户订单数量 -->
+        , t1.plan_qty AS planQty <!-- 计划下单数量 -->
+        , t1.remaining_qty AS remainingQty <!-- 剩余待交付数量 -->
+        , t1.estimated_delivery_date AS estimatedDeliveryDate <!-- 客户预估提货日期 -->
+        , t1.plan_date AS planDate <!-- 计划下单日期 -->
+        , t1.approval_status AS approvalStatus <!-- 审批状态：0-待提交 1-审核中 2-已通过 3-已拒绝 -->
+        , t1.general_notes AS generalNotes <!-- 通用备注信息 -->
+        , t1.creator AS creator <!-- 创建者 -->
+        , t1.create_time AS createTime <!-- 创建时间 -->
+        , t1.updater AS updater <!-- 更新者 -->
+        , t1.update_time AS updateTime <!-- 更新时间 -->
+        , t1.deleted AS deleted <!-- 是否删除 -->
+        , t1.tenant_id AS tenantId <!-- 租户编号 -->
+    </sql>
+
+
+    <select id="qyuerySaleOrderMaterialList"
+            resultType="cn.iocoder.yudao.module.system.controller.admin.saleorder.vo.SaleOrderMaterialVO">
+                SELECT  t1.spec_model AS specModel <!-- 规格型号描述 -->
+                , t1.unit AS unit <!-- 计量单位（如：Pcs、个） -->
+                , t1.shipment_notes AS shipmentNotes <!-- 出货特殊要求备注 -->
+                , t1.order_qty AS orderQty <!-- 客户订单数量 -->
+                , t1.plan_qty AS planQty <!-- 计划下单数量 -->
+                , t1.remaining_qty AS remainingQty <!-- 剩余待交付数量 -->
+                , t1.estimated_delivery_date AS estimatedDeliveryDate <!-- 客户预估提货日期 -->
+                , t1.plan_date AS planDate <!-- 计划下单日期 -->
+                , t1.approval_status AS approvalStatus <!-- 审批状态：0-待提交 1-审核中 2-已通过 3-已拒绝 -->
+                , t1.general_notes AS generalNotes
+        , t2.material_code AS materialCode <!-- 物料编码 -->
+        , t2.material_name AS materialName <!-- 物料名称 -->
+        , t2.specification AS specification <!-- 规格型号 -->
+        , t2.chip_channels AS chipChannels <!-- 芯片路数 -->
+        , t2.shell_type AS shellType <!-- 壳体类型 -->
+        , t2.creator AS creator <!-- 创建者 -->
+        , t2.product_series AS productSeries <!-- 产品系列 -->
+        , t2.workshop AS workshop <!-- 车间 -->
+        , t2.chip_type AS chipType <!-- 芯片类型 -->
+        , t2.series AS series <!-- 系列 -->
+        <!-- 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,-->
+                FROM
+                system_sale_order AS t1 <!-- 默认当前表别名t1 不要改动 -->
+                LEFT JOIN system_materials AS t2 ON t1.material_code = t2.material_code
+                WHERE  NULLIF(TRIM(t1.estimated_delivery_date), '') IS NOT NULL;
+    </select>
+
+    <!-- 字段映射 -->
+    <resultMap type="cn.iocoder.yudao.module.system.dal.dataobject.saleorder.SaleOrderDO" id="systemSaleOrderMap">
+        <result property="id" column="id" />
+        <result property="serialNo" column="serial_no" />
+        <result property="productionPlanNo" column="production_plan_no" />
+        <result property="orderNo" column="order_no" />
+        <result property="customerName" column="customer_name" />
+        <result property="customerCode" column="customer_code" />
+        <result property="customerOrderNo" column="customer_order_no" />
+        <result property="orderType" column="order_type" />
+        <result property="materialCode" column="material_code" />
+        <result property="materialName" column="material_name" />
+        <result property="specModel" column="spec_model" />
+        <result property="unit" column="unit" />
+        <result property="shipmentNotes" column="shipment_notes" />
+        <result property="orderQty" column="order_qty" />
+        <result property="planQty" column="plan_qty" />
+        <result property="remainingQty" column="remaining_qty" />
+        <result property="estimatedDeliveryDate" column="estimated_delivery_date" />
+        <result property="planDate" column="plan_date" />
+        <result property="approvalStatus" column="approval_status" />
+        <result property="generalNotes" column="general_notes" />
+        <result property="creator" column="creator" />
+        <result property="createTime" column="create_time" />
+        <result property="updater" column="updater" />
+        <result property="updateTime" column="update_time" />
+        <result property="deleted" column="deleted" />
+        <result property="tenantId" column="tenant_id" />
+    </resultMap>
+
+    <!-- where 标签 -->
+    <sql id="where"> WHERE 1 = 1 </sql>
+
+    <!-- 根据id查询 -->
+<!--    <select id="getById" resultType="com.ra.digitalcenter.entity.vo.SystemSaleOrderVO">-->
+<!--        SELECT-->
+<!--        <include refid="baseColumns"/>-->
+<!--        &lt;!&ndash; 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,&ndash;&gt;-->
+<!--        FROM-->
+<!--        system_sale_order AS t1 &lt;!&ndash; 默认当前表别名t1 不要改动 &ndash;&gt;-->
+<!--        &lt;!&ndash; LEFT JOIN TABLE_NAME ON  &ndash;&gt;-->
+<!--        WHERE-->
+<!--        t1.id = #{id}-->
+<!--    </select>-->
+
+<!--    &lt;!&ndash; 分页查询 &ndash;&gt;-->
+<!--    <select id="searchSystemSaleOrderPageList" resultType="com.ra.digitalcenter.entity.vo.SystemSaleOrderVO">-->
+<!--        SELECT-->
+<!--        <include refid="baseColumns"/>-->
+<!--        &lt;!&ndash; 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,&ndash;&gt;-->
+<!--        FROM-->
+<!--        system_sale_order AS t1 &lt;!&ndash; 默认当前表别名t1 不要改动 &ndash;&gt;-->
+<!--        &lt;!&ndash; LEFT JOIN TABLE_NAME ON  &ndash;&gt;-->
+<!--        <include refid="where"/>-->
+<!--        &lt;!&ndash; 如果没有status字段去掉  &ndash;&gt;-->
+
+<!--    </select>-->
+</mapper>

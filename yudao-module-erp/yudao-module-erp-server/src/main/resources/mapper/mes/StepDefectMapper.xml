@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.postresql.mes.StepDefectMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="cn.iocoder.yudao.module.erp.dal.dataobject.mes.StepDefectDO">
+        <result column="rcard_id" property="rcardId" />
+        <result column="rcard_no" property="rcardNo" />
+        <result column="step_id" property="stepId" />
+        <result column="step_code" property="stepCode" />
+        <result column="procedure_id" property="procedureId" />
+        <result column="procedure_code" property="procedureCode" />
+        <result column="location_id" property="locationId" />
+        <result column="location_code" property="locationCode" />
+        <result column="defect_id" property="defectId" />
+        <result column="defect_code" property="defectCode" />
+        <result column="create_time" property="createTime" />
+        <result column="defect_class_id" property="defectClassId" />
+        <result column="defect_class_code" property="defectClassCode" />
+        <result column="defect_grade" property="defectGrade" />
+        <result column="last_step_seq" property="lastStepSeq" />
+        <result column="wrsd_id" property="wrsdId" />
+    </resultMap>
+
+    <!--Top不良报表查询-->
+    <select id="selectDefectTop" resultType="cn.iocoder.yudao.module.erp.controller.admin.mes.vo.DefectTopVO">
+        select  t1.rcard_no,
+                t5.order_no,
+                t5.product_code,
+                t7.line_desc,
+                t5.plan_qty,
+                t5.plan_start_date,
+                t6.material_model,
+                t1.step_code,
+                t8.procedure_desc,
+                t1.location_code,
+                t1.defect_code,
+                t2.defect_desc,
+                t1.defect_class_code,
+                t3.defect_class_desc,
+                t1.create_time,
+                t5.remarks
+        FROM wip_rcard_step_defect t1
+                 LEFT JOIN basic_defect t2 on t1.defect_code = t2.defect_code
+                 LEFT JOIN basic_defect_class t3 on t2.defect_class_id = t3.defect_class_id
+                 LEFT JOIN wip_rcard_profile t4 on t1.rcard_no = t4.rcard_no
+                 LEFT JOIN wip_workorder t5 on t5.order_no = t4.order_no
+                 LEFT JOIN basic_material t6 on t5.product_code = t6.material_code
+                 LEFT JOIN prp_procedure t8 on t1.step_code = t8.procedure_code
+                 LEFT JOIN (SELECT rcard_no,workline_id, workline_code from wip_rcard_step_data WHERE step_seq =1) t9 on t9.rcard_no =t1.rcard_no
+                 LEFT JOIN prp_workline t7 on t9.workline_id = t7.line_id
+        where
+         1=1
+        <if test="param.lineCode != null ">
+            AND t9.workline_code in
+            <foreach collection="param.lineCode" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="param.startTime != null">
+            AND t1.create_time > to_timestamp(#{param.startTime} / 1000)::date
+        </if>
+        <if test="param.endTime != null">
+            AND t1.create_time <![CDATA[<]]> to_timestamp(#{param.endTime} / 1000)::date
+        </if>
+        <if test="param.orderNo !=null and param.orderNo !=''">
+            and t4.order_no LIKE CONCAT('%', #{param.orderNo}, '%')
+        </if>
+        <if test="param.productModel !=null and param.productModel !=''">
+            and t6.material_model = #{param.productModel}
+        </if>
+        order by t5.order_no,t8.procedure_desc
+    </select>
+
+    <!--良率统计报表-->
+    <select id="selectWipYield" resultType="cn.iocoder.yudao.module.erp.controller.admin.mes.vo.WipYieldVO">
+        SELECT count(t1.rcard_no) as count,
+               t1.procedure_code,
+               t3.procedure_desc,
+               t1.product_state,
+               t2.defect_count
+        FROM wip_rcard_step_data t1
+                 LEFT JOIN wip_rcard_profile t2 on t1.rcard_no = t2.rcard_no
+                 LEFT JOIN prp_procedure t3 on t1.procedure_code = t3.procedure_code
+                 LEFT JOIN wip_workorder t4 on t4.order_no = t1.order_no
+                 LEFT JOIN basic_material t6 on t1.product_code = t6.material_code
+                 LEFT JOIN (SELECT rcard_no,workline_id, workline_code from wip_rcard_step_data WHERE step_seq =1) t7 on t7.rcard_no =t1.rcard_no
+                 LEFT JOIN prp_workline t5 on t7.workline_id = t5.line_id
+        WHERE
+            1=1
+
+        <if test="param.lineCode != null ">
+            AND t7.workline_code in
+            <foreach collection="param.lineCode" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+        </if>
+        <if test="param.startTime != null">
+            AND t1.move_in_time > to_timestamp(#{param.startTime} / 1000)::date
+        </if>
+        <if test="param.endTime != null">
+            AND t1.move_in_time <![CDATA[<]]> to_timestamp(#{param.endTime} / 1000)::date
+        </if>
+        <if test="param.orderNo !=null and param.orderNo !=''">
+            and t2.order_no LIKE CONCAT('%', #{param.orderNo}, '%')
+        </if>
+        <if test="param.productModel !=null and param.productModel !=''">
+            and t6.material_model = #{param.productModel}
+        </if>
+        GROUP BY t1.procedure_code,t1.product_state,t2.defect_count,t3.procedure_desc
+
+    </select>
+
+</mapper>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.rewardpunishmanage.RewardPunishManageMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <select id="getPublishSourceList" resultType="java.util.LinkedHashMap">
+        SELECT publish_source as label
+        FROM
+            ( SELECT publish_source, count( publish_source ) AS num
+              FROM erp_reward_punish_manage
+              WHERE deleted = 0 AND publish_source IS NOT NULL GROUP BY publish_source ) t
+        ORDER BY
+            num DESC
+    </select>
+
+    <select id="getTitleList" resultType="java.util.LinkedHashMap">
+        SELECT title as label
+        FROM
+            ( SELECT title, count( title ) AS num
+              FROM erp_reward_punish_manage
+              WHERE deleted = 0 AND title IS NOT NULL GROUP BY title ) t
+        ORDER BY
+            num DESC
+    </select>
+</mapper>

@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.saleopportunity.SaleOpportunityMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <resultMap id="saleOpportunityMap" type="cn.iocoder.yudao.module.erp.dal.dataobject.saleopportunity.SaleOpportunityDO">
+        <id property="id" column="id" jdbcType="NUMERIC"/>
+        <id property="code" column="code" jdbcType="VARCHAR"/>
+        <id property="name" column="name" jdbcType="VARCHAR"/>
+        <id property="money" column="money" jdbcType="DECIMAL"/>
+        <id property="customerCode" column="customer_Code" jdbcType="VARCHAR"/>
+        <id property="customerName" column="customer_Name" jdbcType="VARCHAR"/>
+        <id property="closeDate" column="close_Date" jdbcType="VARCHAR"/>
+        <id property="saleStag" column="sale_Stag" jdbcType="VARCHAR"/>
+        <id property="ownerName" column="owner_Name" jdbcType="VARCHAR"/>
+        <id property="departName" column="depart_Name" jdbcType="VARCHAR"/>
+        <id property="approvalStatus" column="approval_Status" jdbcType="VARCHAR"/>
+        <id property="opportunityStatus" column="opportunity_Status" jdbcType="VARCHAR"/>
+        <id property="comment" column="comment" jdbcType="VARCHAR"/>
+        <id property="specModel" column="spec_Model" jdbcType="VARCHAR"/>
+        <id property="stageUpdatedAt" column="stage_Updated_At" jdbcType="VARCHAR"/>
+        <id property="createdBy" column="created_By" jdbcType="VARCHAR"/>
+        <id property="createdAt" column="created_At" jdbcType="VARCHAR"/>
+        <id property="updatedBy" column="updated_By" jdbcType="VARCHAR"/>
+        <id property="updatedAt" column="updated_At" jdbcType="VARCHAR"/>
+        <id property="product" column="product" jdbcType="VARCHAR"/>
+        <id property="bizType" column="biz_Type" jdbcType="VARCHAR"/>
+        <id property="estimatedAnnualDemand" column="estimated_Annual_Demand" jdbcType="VARCHAR"/>
+        <id property="requiredQty" column="required_Qty" jdbcType="VARCHAR"/>
+        <id property="competitorCurrentStatus" column="competitor_Current_Status" jdbcType="VARCHAR"/>
+        <id property="purposeOrReason" column="purpose_Or_Reason" jdbcType="VARCHAR"/>
+        <id property="productType" column="product_Type" jdbcType="VARCHAR"/>
+        <id property="rndFeedbackOutputContent" column="rnd_Feedback_Output_Content" jdbcType="VARCHAR"/>
+        <id property="expectedOutputContent" column="expected_Output_Content" jdbcType="VARCHAR"/>
+        <id property="expectedTime" column="expected_Time" jdbcType="VARCHAR"/>
+        <id property="applicationField" column="application_Field" jdbcType="VARCHAR"/>
+        <id property="orgProjectLevel" column="org_project_level" jdbcType="VARCHAR"/>
+        <id property="projectLevel" column="project_Level" jdbcType="VARCHAR"/>
+        <id property="npiProjectLevel" column="npi_project_level" jdbcType="VARCHAR"/>
+        <id property="winRate" column="win_Rate" jdbcType="VARCHAR"/>
+        <id property="winReason" column="win_Reason" jdbcType="VARCHAR"/>
+        <id property="winReasonDesc" column="win_Reason_Desc" jdbcType="VARCHAR"/>
+        <id property="loseStage" column="lose_Stage" jdbcType="VARCHAR"/>
+        <id property="loseReason" column="lose_Reason" jdbcType="VARCHAR"/>
+        <id property="loseReasonDesc" column="lose_Reason_Desc" jdbcType="VARCHAR"/>
+        <id property="stageCategory" column="stage_Category" jdbcType="VARCHAR"/>
+        <id property="lockStatus" column="lock_Status" jdbcType="VARCHAR"/>
+        <id property="salesLead" column="sales_Lead" jdbcType="VARCHAR"/>
+        <id property="customerUsageMethod" column="customer_Usage_Method" jdbcType="VARCHAR"/>
+        <id property="customerProfile" column="customer_Profile" jdbcType="VARCHAR"/>
+        <id property="customerComment" column="customer_Comment" jdbcType="VARCHAR"/>
+        <id property="customerReqNa" column="customer_Req_Na" jdbcType="VARCHAR"/>
+        <id property="customerReqLightSpot" column="customer_Req_Light_Spot" jdbcType="VARCHAR"/>
+        <id property="customerReqPhoEffic" column="customer_Req_Pho_Effic" jdbcType="VARCHAR"/>
+        <id property="customerReqFiberDiameter" column="customer_Req_Fiber_Diameter" jdbcType="VARCHAR"/>
+        <id property="customerReqFiberLength" column="customer_Req_Fiber_Length" jdbcType="VARCHAR"/>
+        <id property="customerReqPower" column="customer_Req_Power" jdbcType="VARCHAR"/>
+        <id property="customerReqHalfHeight" column="customer_Req_Half_Height" jdbcType="VARCHAR"/>
+        <id property="customerReqDimensions" column="customer_Req_Dimensions" jdbcType="VARCHAR"/>
+        <id property="customerReqWaveLocked" column="customer_Req_Wave_Locked" jdbcType="VARCHAR"/>
+        <id property="customerReqWaveLength" column="customer_Req_Wave_Length" jdbcType="VARCHAR"/>
+        <id property="customerReqVoltage" column="customer_Req_Voltage" jdbcType="VARCHAR"/>
+        <id property="customerReqCurrent" column="customer_Req_Current" jdbcType="VARCHAR"/>
+        <id property="customerReqOutputType" column="customer_Req_Output_Type" jdbcType="VARCHAR"/>
+        <id property="customerReqWeight" column="customer_Req_Weight" jdbcType="VARCHAR"/>
+        <id property="customerEvalAntiRefBand" column="customer_Eval_Anti_Ref_Band" jdbcType="VARCHAR"/>
+        <id property="customerReqTempRange" column="customer_Req_Temp_Range" jdbcType="VARCHAR"/>
+
+        <id property="techEvalReqNa" column="tech_Eval_Req_Na" jdbcType="VARCHAR"/>
+        <id property="techEvalLightSpot" column="tech_Eval_Light_Spot" jdbcType="VARCHAR"/>
+        <id property="techEvalPhoEffic" column="tech_Eval_Pho_Effic" jdbcType="VARCHAR"/>
+        <id property="techEvalFiberDiameter" column="tech_Eval_Fiber_Diameter" jdbcType="VARCHAR"/>
+        <id property="techEvalFiberLength" column="tech_Eval_Fiber_Length" jdbcType="VARCHAR"/>
+        <id property="techEvalPower" column="tech_Eval_Power" jdbcType="VARCHAR"/>
+        <id property="techEvalHalfHeight" column="tech_Eval_Half_Height" jdbcType="VARCHAR"/>
+        <id property="techEvalDimensions" column="tech_Eval_Dimensions" jdbcType="VARCHAR"/>
+        <id property="techEvalWaveLocked" column="tech_Eval_Wave_Locked" jdbcType="VARCHAR"/>
+        <id property="techEvalWaveLength" column="tech_Eval_Wave_Length" jdbcType="VARCHAR"/>
+        <id property="techEvalVoltage" column="tech_Eval_Voltage" jdbcType="VARCHAR"/>
+        <id property="techEvalCurrent" column="tech_Eval_Current" jdbcType="VARCHAR"/>
+        <id property="techEvalOutputType" column="tech_Eval_Output_Type" jdbcType="VARCHAR"/>
+        <id property="techEvalWeight" column="tech_Eval_Weight" jdbcType="VARCHAR"/>
+        <id property="techEvalTempRange" column="tech_Eval_Temp_Range" jdbcType="VARCHAR"/>
+        <id property="techEvalAntiRefBand" column="tech_Eval_Anti_Ref_Band" jdbcType="VARCHAR"/>
+
+        <id property="opticalPublisherId" column="optical_Publisher_Id" jdbcType="VARCHAR"/>
+        <id property="opticalPublisherName" column="optical_Publisher_Name" jdbcType="VARCHAR"/>
+        <id property="opticalPublishTime" column="optical_Publish_Time" jdbcType="TIMESTAMP"/>
+        <id property="opticalReceiverId" column="optical_Receiver_Id" jdbcType="VARCHAR"/>
+        <id property="opticalReceiverName" column="optical_Receiver_Name" jdbcType="VARCHAR"/>
+        <id property="opticalReceiveTime" column="optical_Receive_Time" jdbcType="TIMESTAMP"/>
+        <id property="opticalRdStatus" column="optical_Rd_Status" jdbcType="INTEGER"/>
+        <id property="opticalRdEndTime" column="optical_Rd_End_Time" jdbcType="TIMESTAMP"/>
+
+        <id property="mechanicalPublisherId" column="mechanical_Publisher_Id" jdbcType="VARCHAR"/>
+        <id property="mechanicalPublisherName" column="mechanical_Publisher_Name" jdbcType="VARCHAR"/>
+        <id property="mechanicalPublishTime" column="mechanical_Publish_Time" jdbcType="TIMESTAMP"/>
+        <id property="mechanicalReceiverId" column="mechanical_Receiver_Id" jdbcType="VARCHAR"/>
+        <id property="mechanicalReceiverName" column="mechanical_Receiver_Name" jdbcType="VARCHAR"/>
+        <id property="mechanicalReceiveTime" column="mechanical_Receive_Time" jdbcType="TIMESTAMP"/>
+        <id property="mechanicalRdStatus" column="mechanical_Rd_Status" jdbcType="INTEGER"/>
+        <id property="mechanicalRdEndTime" column="mechanical_Rd_End_Time" jdbcType="TIMESTAMP"/>
+
+        <id property="customSpecModel" column="custom_spec_model" jdbcType="VARCHAR"/>
+        <id property="shellName" column="shell_name" jdbcType="VARCHAR"/>
+        <id property="sourceType" column="source_type" jdbcType="INTEGER"/>
+        <id property="projectMgrId" column="project_mgr_id" jdbcType="VARCHAR"/>
+        <id property="projectMgrName" column="project_mgr_name" jdbcType="VARCHAR"/>
+        <id property="npiRdStatus" column="npi_rd_status" jdbcType="INTEGER"/>
+        <id property="npiRdEndTime" column="npi_rd_end_time" jdbcType="TIMESTAMP"/>
+        <id property="rdScope" column="rd_scope" jdbcType="INTEGER"/>
+
+        <id property="terminationStatus" column="termination_status" jdbcType="VARCHAR"/>
+        <id property="terminationTime" column="termination_time" jdbcType="TIMESTAMP"/>
+        <id property="terminationReason" column="termination_reason" jdbcType="VARCHAR"/>
+        <id property="terminateUserId" column="terminate_user_id" jdbcType="VARCHAR"/>
+        <id property="terminateUserName" column="terminate_user_name" jdbcType="VARCHAR"/>
+
+        <id property="plmCode" column="plm_code" jdbcType="VARCHAR"/>
+        <id property="plmSyncStatus" column="plm_sync_status" jdbcType="INTEGER"/>
+        <id property="plmSyncMsg" column="plm_sync_msg" jdbcType="VARCHAR"/>
+        <id property="plmSyncTime" column="plm_sync_time" jdbcType="TIMESTAMP"/>
+        <id property="plmSyncType" column="plm_sync_type" jdbcType="INTEGER"/>
+
+        <id property="status" column="status" jdbcType="INTEGER"/>
+        <id property="remark" column="remark" jdbcType="VARCHAR"/>
+        <id property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        t1.id,t1.code,t1.name,t1.money,t1.currency,t1.customer_Code,t1.customer_Name,t1.close_Date,t1.sale_Stag,t1.owner_Name,t1.depart_Name,t1.
+        approval_Status,t1.opportunity_Status,t1.comment,t1.spec_Model,t1.stage_Updated_At,t1.creator,t1.created_By,t1.created_At,t1.
+        updated_By,t1.updated_At,t1.product,t1.biz_Type,t1.estimated_Annual_Demand,t1.required_Qty,t1.competitor_Current_Status,t1.
+        purpose_Or_Reason,t1.product_Type,t1.rnd_Feedback_Output_Content,t1.expected_Output_Content,t1.expected_Time,t1.application_field,t1.org_project_level,t1.
+        project_level,t1.npi_project_level,t1.win_Rate,t1.win_Reason,t1.win_Reason_Desc,t1.lose_Stage,t1.lose_Reason,t1.lose_Reason_Desc,t1.stage_Category,t1.lock_Status,t1.
+        sales_Lead,t1.customer_Usage_Method,t1.customer_Profile,t1.customer_Comment,t1.customer_Req_Na,t1.customer_Req_Light_Spot,t1.
+        customer_Req_Pho_Effic,t1.customer_Req_Fiber_Diameter,t1.customer_Req_Fiber_Length,t1.customer_Req_Power,t1.customer_Req_Half_Height,t1.
+        customer_req_dimensions,t1.customer_Req_Wave_Locked,t1.customer_Req_Wave_Length,t1.customer_Req_Voltage,t1.customer_Req_Current,t1.
+        customer_Req_Output_Type,t1.customer_Req_Weight,t1.customer_Eval_Anti_Ref_Band,t1.customer_Req_Temp_Range,t1.tech_Eval_Req_Na,t1.
+        tech_Eval_Light_Spot,t1.tech_Eval_Pho_Effic,t1.tech_Eval_Fiber_Diameter,t1.tech_Eval_Fiber_Length,t1.tech_Eval_Power,t1.tech_Eval_Half_Height,t1.
+        tech_eval_dimensions,t1.tech_Eval_Wave_Locked,t1.tech_Eval_Wave_Length,t1.tech_Eval_Voltage,t1.tech_Eval_Current,t1.tech_Eval_Output_Type,t1.
+        tech_Eval_Weight,t1.tech_Eval_Temp_Range,t1.tech_Eval_Anti_Ref_Band,t1.optical_Publisher_Id,t1.optical_Publisher_Name,t1.optical_Publish_Time,t1.
+        optical_Receiver_Id,t1.optical_Receiver_Name,t1.optical_Receive_Time,t1.optical_Rd_Status,t1.optical_Rd_End_Time,t1.
+        mechanical_publisher_id,t1.mechanical_publisher_name,t1.mechanical_publish_time,t1.mechanical_receiver_id,t1.mechanical_receiver_name,t1.mechanical_receive_time,t1.
+        mechanical_rd_status,t1.mechanical_rd_end_time,t1.custom_spec_model,t1.shell_name,t1.source_type,t1.project_mgr_id,t1.project_mgr_name,t1.npi_rd_status,t1.
+        npi_rd_end_time,t1.rd_scope,t1.termination_status,t1.termination_time,t1.termination_reason,t1.terminate_user_id,t1.terminate_user_name,
+        t1.plm_code,t1.plm_sync_status,t1.plm_sync_msg,t1.plm_sync_time,t1.plm_sync_type,
+        t1.status,t1.remark,t1.create_time
+    </sql>
+
+    <select id="selectPageByCustom" resultMap="saleOpportunityMap"
+            parameterType="cn.iocoder.yudao.module.erp.controller.admin.saleopportunity.vo.SaleOpportunityPageReqVO">
+        select <include refid="Base_Column_List"/> from erp_sale_opportunity t1
+        <include refid="conditionSql"/>
+        <include refid="sortSql"/>
+        <include refid="pageSql"/>
+    </select>
+
+    <select id="selectCountByCustom" resultType="java.lang.Long"
+            parameterType="cn.iocoder.yudao.module.erp.controller.admin.saleopportunity.vo.SaleOpportunityPageReqVO">
+        select count(1) from erp_sale_opportunity t1
+        <include refid="conditionSql"/>
+    </select>
+
+    <select id="selectStatisticsData" resultMap="saleOpportunityMap">
+        select <include refid="Base_Column_List"/> from erp_sale_opportunity t1
+        WHERE deleted = 0
+          AND `status` = 0
+          AND (optical_rd_status IN ( 1, 2, 4 ) OR mechanical_rd_status IN ( 1, 2, 4 ))
+    </select>
+
+    <sql id="conditionSql">
+        <where>
+            AND t1.deleted = 0
+            <if test="name != null and name != ''">
+                AND t1.name LIKE CONCAT('%',#{name},'%')
+            </if>
+            <if test="orgProjectLevel != null and orgProjectLevel != ''">
+                AND t1.org_project_level = #{orgProjectLevel}
+            </if>
+            <if test="projectLevel != null and projectLevel != ''">
+                AND t1.project_level = #{projectLevel}
+            </if>
+            <if test="npiProjectLevel != null and npiProjectLevel != ''">
+                AND t1.npi_project_level = #{npiProjectLevel}
+            </if>
+            <if test="projectMgrId != null and projectMgrId != ''">
+                AND t1.project_mgr_id = #{projectMgrId}
+            </if>
+            <if test="shellName != null and shellName != ''">
+                AND t1.shell_name LIKE CONCAT('%',#{shellName},'%')
+            </if>
+            <if test="customSpecModel != null and customSpecModel != ''">
+                AND t1.custom_Spec_Model LIKE CONCAT('%',#{customSpecModel},'%')
+            </if>
+            <if test="opticalRdStatus != null">
+                AND t1.optical_Rd_Status = #{opticalRdStatus}
+            </if>
+            <if test="mechanicalRdStatus != null">
+                AND t1.mechanical_rd_status = #{mechanicalRdStatus}
+            </if>
+            <if test="npiRdStatus != null">
+                AND t1.npi_rd_status = #{npiRdStatus}
+            </if>
+            <if test="rdScope != null">
+                AND t1.rd_scope = #{rdScope}
+            </if>
+            <if test="sourceType != null">
+                AND t1.source_type = #{sourceType}
+            </if>
+            <if test="terminationStatus != null">
+                AND t1.termination_status = #{terminationStatus}
+            </if>
+            <if test="plmCode != null and plmCode != ''">
+                AND t1.plm_code = #{plmCode}
+            </if>
+            <if test="plmSyncStatus != null">
+                <if test="plmSyncStatus == -1">
+                    AND t1.plm_sync_status IS NULL
+                </if>
+                <if test="plmSyncStatus != -1">
+                    AND t1.plm_sync_status = #{plmSyncStatus}
+                </if>
+            </if>
+            <if test="createdAt != null and createdAt.length > 0">
+                AND t1.created_at &gt;= #{createdAt[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                AND t1.created_at &lt;= #{createdAt[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+            </if>
+            <if test="closeDate != null and closeDate.length > 0">
+                AND t1.close_date &gt;= #{closeDate[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                AND t1.close_date &lt;= #{closeDate[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+            </if>
+            <if test="createTime != null and createTime.length > 0">
+                AND t1.create_Time &gt;= #{createTime[0], jdbcType=TIMESTAMP, typeHandler=org.apache.ibatis.type.LocalDateTimeTypeHandler}
+                AND t1.create_Time &lt;= #{createTime[1], jdbcType=TIMESTAMP, typeHandler=org.apache.ibatis.type.LocalDateTimeTypeHandler}
+            </if>
+            <if test="opticalApproveStatus != null">
+                AND EXISTS ( SELECT 1 FROM erp_sale_opportunity_rd_stage t2 WHERE t2.opportunity_id = t1.id
+                    AND t2.deleted = 0 AND t2.rd_type = 0 AND t2.rd_stage &gt; 0 AND t2.approve_status = #{opticalApproveStatus}
+                )
+            </if>
+            <if test="mechanicalApproveStatus != null">
+                AND EXISTS ( SELECT 1 FROM erp_sale_opportunity_rd_stage t2 WHERE t2.opportunity_id = t1.id
+                    AND t2.deleted = 0 AND t2.rd_type = 1 AND t2.rd_stage &gt; 0 AND t2.approve_status = #{mechanicalApproveStatus}
+                )
+            </if>
+            <if test="npiPubApproveStatus != null">
+                AND EXISTS ( SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                    AND t2.deleted = 0 AND t2.pub_approve_status = #{npiPubApproveStatus}
+                )
+            </if>
+            <if test="npiRdApproveStatus != null">
+                AND EXISTS ( SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                    AND t2.deleted = 0 AND t2.rd_approve_status = #{npiRdApproveStatus}
+                )
+            </if>
+            <if test="menuType == 0">
+                <if test="userType != null and userType == 2">
+                    AND (t1.creator = #{userId})
+                </if>
+<!--                <if test="userType != null and (userType == 1 or userType == 2)">-->
+<!--                    AND (t1.creator = #{userId})-->
+<!--                </if>-->
+                <if test="userType != null and userType == 3">
+                    <!-- AND (t1.optical_rd_status = 4 AND t1.mechanical_rd_status = 4 AND t1.project_mgr_id = #{userId}) -->
+                    AND (t1.project_mgr_id = #{userId})
+                </if>
+            </if>
+            <if test="menuType == 1">
+                <if test="userType != null and userType == 0">
+                    AND (t1.optical_rd_status IN(1,2) OR t1.mechanical_rd_status IN(1,2) OR (
+                        t1.npi_rd_status = 1 AND EXISTS (SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                            AND t2.deleted = 0 AND t2.pub_approve_status = 1
+                        )
+                    ))
+                </if>
+                <if test="userType != null and userType == 1">
+                    AND t1.optical_rd_status IN(1,2)
+                    AND NOT EXISTS ( SELECT 1 FROM erp_sale_opportunity_rd_stage t2 WHERE t2.opportunity_id = t1.id
+                        AND t2.deleted = 0 AND t2.rd_type = 0 AND t2.developer_id = #{userId}
+                    )
+                </if>
+                <if test="userType != null and userType == 2">
+                    AND t1.mechanical_rd_status IN(1,2)
+                    AND NOT EXISTS ( SELECT 1 FROM erp_sale_opportunity_rd_stage t2 WHERE t2.opportunity_id = t1.id
+                        AND t2.deleted = 0 AND t2.rd_type = 1 AND t2.developer_id = #{userId}
+                    )
+                </if>
+                <if test="userType != null and userType == 3">
+                    AND t1.npi_rd_status = 1
+                    AND EXISTS (SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                        AND t2.deleted = 0
+                        AND t2.publisher_id = #{userId}
+                        AND t2.pub_approve_status = 1
+                    )
+                </if>
+                <if test="userType != null and userType == 4">
+                    AND t1.npi_rd_status = 1
+                    AND EXISTS (SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                        AND t2.deleted = 0 AND t2.pub_approve_status = 1
+                    )
+                </if>
+            </if>
+            <if test="menuType == 2">
+                <if test="userType != null and userType == 0">
+                    AND (
+                        t1.optical_publisher_id = #{userId} OR t1.mechanical_publisher_id = #{userId}
+                        OR EXISTS
+                        (
+                            SELECT 1 FROM erp_sale_opportunity_rd_stage t2
+                                WHERE t1.ID = t2.opportunity_id
+                                AND t2.deleted = 0
+                                AND t2.rd_stage = 1
+                                AND t2.developer_id = #{userId}
+                        )
+                        OR EXISTS
+                        (
+                            SELECT 1 FROM erp_sale_opportunity_npi_info t3
+                                WHERE t3.opportunity_id = t1.id
+                                AND t3.deleted = 0
+                                AND (t3.publisher_id = #{userId} OR t3.pub_approver_id = #{userId}
+                                    OR t3.developer_id = #{userId} OR t3.rd_approver_id = #{userId}
+                                )
+                        )
+                    )
+                </if>
+                <if test="userType != null and userType == 1">
+                    AND EXISTS (SELECT 1 FROM erp_sale_opportunity_rd_stage t2
+                        WHERE t1.ID = t2.opportunity_id AND t2.deleted = 0 AND t2.rd_type = 0 AND t2.rd_stage = 1 AND t2.developer_id = #{userId}
+                    )
+                </if>
+                <if test="userType != null and userType == 2">
+                    AND EXISTS (SELECT 1 FROM erp_sale_opportunity_rd_stage t2
+                        WHERE t1.ID = t2.opportunity_id AND t2.deleted = 0 AND t2.rd_type = 1 AND t2.rd_stage = 1 AND t2.developer_id = #{userId}
+                    )
+                </if>
+                <if test="userType != null and userType == 3">
+                    AND EXISTS (SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                        AND t2.deleted = 0 AND t2.publisher_id = #{userId}
+                    )
+                </if>
+                <if test="userType != null and userType == 4">
+                    AND EXISTS (SELECT 1 FROM erp_sale_opportunity_npi_info t2 WHERE t2.opportunity_id = t1.id
+                        AND t2.deleted = 0 AND t2.developer_id = #{userId}
+                    )
+                </if>
+            </if>
+
+        </where>
+    </sql>
+
+    <sql id="sortSql">
+        <if test="sortingFields != null and sortingFields.size() > 0">
+            ORDER BY
+            <foreach index="index" item="stField" collection="sortingFields" open="" separator="," close="">
+                 ${stField.field} ${stField.order}
+            </foreach>
+        </if>
+        <if test="sortingFields == null or sortingFields.size() == 0">
+            ORDER BY t1.id DESC
+        </if>
+    </sql>
+
+    <sql id="pageSql">
+        LIMIT ${pageSize} OFFSET ${pageOffset}
+    </sql>
+
+    <select id="qyOpticsEngineerScoreRanking"
+            resultType="cn.iocoder.yudao.module.erp.controller.admin.saleopportunityscore.vo.SaleOpportunityScoreRespVO">
+        SELECT ROW_NUMBER() OVER ( ORDER BY ( score + bomScore) DESC ) AS ranking,
+            userId,
+            userName,
+            CAST(score AS CHAR) AS score,
+            CAST(bomScore AS CHAR) AS bomScore,
+            CAST(score + bomScore AS CHAR) AS totalScore,
+            engineerType
+        FROM (
+            SELECT
+                id as userId,
+                NAME as userName,
+                TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(score AS CHAR))) + 0 AS score,
+                TRIM(TRAILING '0' FROM TRIM(TRAILING '.' FROM CAST(bom_score AS CHAR))) + 0 as bomScore,
+                engineer_type as engineerType
+            FROM
+            (
+                SELECT
+                    t1.id,
+                    t1.nickname AS NAME,
+                    1 AS engineer_type,
+                    COALESCE ( t2.score, 0 ) AS score,
+                    COALESCE ( t3.bom_score, 0 ) AS bom_score
+                FROM
+                    (
+                        SELECT
+                            u.id,
+                            u.nickname
+                        FROM
+                            system_users u
+                                LEFT JOIN system_user_role ur ON u.id = ur.user_id
+                                LEFT JOIN system_role r ON ur.role_id = r.id
+                        WHERE
+                            r.`code` = 'erp_sale_opportunity_optical_rd'
+                            AND u.`status` = 0
+                        GROUP BY
+                            u.id,
+                            u.nickname
+                    ) t1
+                        LEFT JOIN (
+                        SELECT
+                            stage.developer_id,
+                            COALESCE ( sum( LEVEL.score ), 0 ) AS score
+                        FROM
+                            erp_sale_opportunity_rd_stage stage
+                                JOIN erp_sale_opportunity so ON stage.opportunity_id = so.id
+                                LEFT JOIN erp_sale_opportunity_level LEVEL ON LEVEL.rank_name = so.project_level
+                        WHERE
+                            stage.rd_type = 0
+                          AND stage.rd_stage = 1
+                          AND stage.rd_status = 2
+                          AND stage.approve_status = 1
+                          <if test="statisticsMonth != null and statisticsMonth != ''">
+                            AND DATE_FORMAT(stage.end_time,'%Y-%m') = #{statisticsMonth}
+                          </if>
+                          <if test="statisticsYear != null and statisticsYear != ''">
+                            AND DATE_FORMAT(stage.end_time,'%Y') = #{statisticsYear}
+                          </if>
+                        GROUP BY
+                            stage.developer_id
+                    ) t2 ON t1.id = t2.developer_id
+                    LEFT JOIN  (
+                        SELECT
+                            bom.developer_id,
+                            COALESCE ( sum( bom.score ), 0 ) AS bom_score
+                        FROM erp_sale_opportunity_bom_rd_score bom
+                        <where>
+                            <if test="statisticsMonth != null and statisticsMonth != ''">
+                                AND bom.full_month = #{statisticsMonth}
+                            </if>
+                            <if test="statisticsYear != null and statisticsYear != ''">
+                                AND bom.year = #{statisticsYear}
+                            </if>
+                        </where>
+                        GROUP BY
+                            bom.developer_id
+                    ) t3 ON t1.id = t3.developer_id
+                UNION ALL
+                SELECT
+                    t1.id,
+                    t1.nickname AS NAME,
+                    2 AS engineer_type,
+                    COALESCE ( t2.score, 0 ) AS score,
+                    COALESCE ( t3.bom_score, 0 ) AS bom_score
+                FROM
+                    (
+                        SELECT
+                            u.id,
+                            u.nickname
+                        FROM
+                            system_users u
+                                LEFT JOIN system_user_role ur ON u.id = ur.user_id
+                                LEFT JOIN system_role r ON ur.role_id = r.id
+                        WHERE
+                            r.`code` = 'erp_sale_opportunity_mechanical_rd'
+                            AND u.`status` = 0
+                        GROUP BY
+                            u.id,
+                            u.nickname
+                    ) t1
+                        LEFT JOIN (
+                        SELECT
+                            stage.developer_id,
+                            COALESCE ( sum( LEVEL.score ), 0 ) AS score
+                        FROM
+                            erp_sale_opportunity_rd_stage stage
+                                JOIN erp_sale_opportunity so ON stage.opportunity_id = so.id
+                                LEFT JOIN erp_sale_opportunity_level LEVEL ON LEVEL.rank_name = so.project_level
+                        WHERE
+                            stage.rd_type = 1
+                          AND stage.rd_stage = 1
+                          AND stage.rd_status = 2
+                          AND stage.approve_status = 1
+                          <if test="statisticsMonth != null and statisticsMonth != ''">
+                            AND DATE_FORMAT(stage.end_time,'%Y-%m') = #{statisticsMonth}
+                          </if>
+                          <if test="statisticsYear != null and statisticsYear != ''">
+                            AND DATE_FORMAT(stage.end_time,'%Y') = #{statisticsYear}
+                          </if>
+                        GROUP BY
+                            stage.developer_id
+                    ) t2 ON t1.id = t2.developer_id
+                    LEFT JOIN  (
+                        SELECT
+                            bom.developer_id,
+                            COALESCE ( sum( bom.score ), 0 ) AS bom_score
+                        FROM erp_sale_opportunity_bom_rd_score bom
+                        <where>
+                            <if test="statisticsMonth != null and statisticsMonth != ''">
+                                AND bom.full_month = #{statisticsMonth}
+                            </if>
+                            <if test="statisticsYear != null and statisticsYear != ''">
+                                AND bom.year = #{statisticsYear}
+                            </if>
+                        </where>
+                        GROUP BY
+                            bom.developer_id
+                    ) t3 ON t1.id = t3.developer_id
+                UNION ALL
+                SELECT
+                    t1.id,
+                    t1.nickname AS NAME,
+                    3 AS engineer_type,
+                    COALESCE ( t2.score, 0 ) AS score,
+                    COALESCE ( t3.bom_score, 0 ) AS bom_score
+                FROM
+                (
+                    SELECT
+                        u.id,
+                        u.nickname
+                    FROM
+                    system_users u
+                        LEFT JOIN system_user_role ur ON u.id = ur.user_id
+                        LEFT JOIN system_role r ON ur.role_id = r.id
+                    WHERE
+                        r.`code` = 'erp_sale_opportunity_npi_rd'
+                        AND u.`status` = 0
+                    GROUP BY
+                        u.id,
+                        u.nickname
+                ) t1
+                LEFT JOIN (
+                    SELECT
+                        npi.developer_id,
+                        COALESCE ( sum( LEVEL.score ), 0 ) AS score
+                    FROM
+                        erp_sale_opportunity_npi_info npi
+                        JOIN erp_sale_opportunity so ON npi.opportunity_id = so.id
+                        LEFT JOIN erp_sale_opportunity_level LEVEL ON LEVEL.rank_name = IFNULL(so.npi_project_level,so.org_project_level)
+                    WHERE
+                        npi.rd_status = 2
+                        AND npi.rd_approve_status = 1
+                       <if test="statisticsMonth != null and statisticsMonth != ''">
+                         AND DATE_FORMAT(npi.end_time,'%Y-%m') = #{statisticsMonth}
+                       </if>
+                       <if test="statisticsYear != null and statisticsYear != ''">
+                         AND DATE_FORMAT(npi.end_time,'%Y') = #{statisticsYear}
+                       </if>
+                    GROUP BY
+                        npi.developer_id
+                ) t2 ON t1.id = t2.developer_id
+                LEFT JOIN  (
+                    SELECT
+                        bom.developer_id,
+                        COALESCE ( sum( bom.score ), 0 ) AS bom_score
+                    FROM erp_sale_opportunity_bom_rd_score bom
+                    <where>
+                        <if test="statisticsMonth != null and statisticsMonth != ''">
+                            AND bom.full_month = #{statisticsMonth}
+                        </if>
+                        <if test="statisticsYear != null and statisticsYear != ''">
+                            AND bom.year = #{statisticsYear}
+                        </if>
+                    </where>
+                    GROUP BY
+                        bom.developer_id
+                ) t3 ON t1.id = t3.developer_id
+            ) t
+        ) t
+        <where>
+            <if test="userName != null and userName != ''">
+                AND name LIKE concat('%', #{userName}, '%')
+            </if>
+            <if test="engineerType != null">
+                AND engineerType = #{engineerType}
+            </if>
+        </where>
+    </select>
+
+    <select id="statisticsData" resultType="cn.iocoder.yudao.module.erp.controller.admin.saleopportunity.vo.SaleOpportunityStatisticsDataVO">
+        SELECT
+            `code`,
+            `name`,
+            project_level AS projectLevel,
+            custom_spec_model AS customSpecModel,
+            shell_name AS shellName,
+            showUserName,
+            showTime,
+            rd_status as rdStatus,
+            0 AS rdType
+        FROM
+            (
+                SELECT
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name,
+                    t.optical_publisher_name AS showUserName,
+                    t.optical_publish_time AS showTime,
+                    0 AS rd_status
+                FROM
+                    erp_sale_opportunity t
+                WHERE
+                    t.deleted = 0
+                    AND (t.rd_scope = 0 or t.rd_scope = 1)
+                    AND t.termination_status = 0
+                    AND t.optical_rd_status = 1
+                UNION ALL
+                SELECT
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name,
+                    GROUP_CONCAT( rs.developer_name ) AS showUserName,
+                    MIN(
+                            IFNULL( rs.start_time, rs.create_time )) AS showTime,
+                    1 AS rd_status
+                FROM
+                    erp_sale_opportunity t
+                        JOIN erp_sale_opportunity_rd_stage rs ON t.ID = rs.opportunity_id
+                WHERE
+                  t.deleted = 0
+                  AND (t.rd_scope = 0 or t.rd_scope = 1)
+                  AND t.termination_status = 0
+                  AND t.optical_rd_status = 2
+                  AND rs.rd_type = 0
+                  AND rs.rd_stage = 1
+                  AND (
+                    rs.rd_status IN ( 0, 1 )
+                        OR (
+                        rs.rd_status = 2
+                            AND rs.approve_status IN ( 0, 2 )))
+                GROUP BY
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name
+                UNION ALL
+                SELECT
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name,
+                    GROUP_CONCAT( rs.developer_name ) AS showUserName,
+                    MIN(
+                            IFNULL( rs.end_time, t.optical_rd_end_time )) AS showTime,
+                    2 AS rd_status
+                FROM
+                    erp_sale_opportunity t
+                        JOIN erp_sale_opportunity_rd_stage rs ON t.ID = rs.opportunity_id
+                WHERE
+                  t.deleted = 0
+                  AND (t.rd_scope = 0 or t.rd_scope = 1)
+                  AND t.optical_rd_status = 4
+                  AND rs.rd_type = 0
+                  AND rs.rd_stage = 1
+                  AND rs.rd_status = 2
+                  AND rs.approve_status = 1
+                GROUP BY
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name
+        ) t1
+        UNION ALL
+        SELECT
+            `code`,
+            `name`,
+            project_level AS projectLevel,
+            custom_spec_model AS customSpecModel,
+            shell_name AS shellName,
+            showUserName,
+            showTime,
+            rd_status as rdStatus,
+            1 AS rdType
+        FROM
+            (
+                SELECT
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name,
+                    t.mechanical_publisher_name AS showUserName,
+                    t.mechanical_publish_time AS showTime,
+                    0 AS rd_status
+                FROM
+                    erp_sale_opportunity t
+                WHERE
+                    t.deleted = 0
+                    AND (t.rd_scope = 0 or t.rd_scope = 2)
+                    AND t.termination_status = 0
+                    AND t.mechanical_rd_status = 1
+                UNION ALL
+                SELECT
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name,
+                    GROUP_CONCAT( rs.developer_name ) AS showUserName,
+                    MIN(
+                            IFNULL( rs.start_time, rs.create_time )) AS showTime,
+                    1 AS rd_status
+                FROM
+                    erp_sale_opportunity t
+                        JOIN erp_sale_opportunity_rd_stage rs ON t.ID = rs.opportunity_id
+                WHERE
+                  t.deleted = 0
+                  AND (t.rd_scope = 0 or t.rd_scope = 2)
+                  AND t.termination_status = 0
+                  AND t.mechanical_rd_status = 2
+                  AND rs.rd_type = 1
+                  AND rs.rd_stage = 1
+                  AND (
+                    rs.rd_status IN ( 0, 1 )
+                        OR (
+                        rs.rd_status = 2
+                            AND rs.approve_status IN ( 0, 2 )))
+                GROUP BY
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name
+                UNION ALL
+                SELECT
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name,
+                    GROUP_CONCAT( rs.developer_name ) AS showUserName,
+                    MIN(
+                            IFNULL( rs.end_time, t.mechanical_rd_end_time )) AS showTime,
+                    2 AS rd_status
+                FROM
+                    erp_sale_opportunity t
+                        JOIN erp_sale_opportunity_rd_stage rs ON t.ID = rs.opportunity_id
+                WHERE
+                  t.deleted = 0
+                  AND (t.rd_scope = 0 or t.rd_scope = 2)
+                  AND t.mechanical_rd_status = 4
+                  AND rs.rd_type = 1
+                  AND rs.rd_stage = 1
+                  AND rs.rd_status = 2
+                  AND rs.approve_status = 1
+                GROUP BY
+                    t.`code`,
+                    t.`name`,
+                    t.project_level,
+                    t.custom_spec_model,
+                    t.shell_name
+            ) t2
+    </select>
+    <select id="selectWaitingSyncPlmProjectIds" resultType="java.lang.Long">
+        SELECT id
+        FROM
+            erp_sale_opportunity a
+        WHERE
+            a.deleted = 0
+            AND a.termination_status = 0
+            AND ((a.plm_sync_type = 0 AND plm_sync_time &lt;= DATE_SUB(NOW(), INTERVAL 30 MINUTE))
+            OR (a.plm_sync_type = 2 AND plm_sync_time &lt;= DATE_SUB(NOW(), INTERVAL 30 MINUTE)
+                AND plm_sync_time &gt;= DATE_SUB(NOW(), INTERVAL 7 DAY)))
+    </select>
+
+    <select id="selectNotSyncPlmProjectIds" resultType="java.lang.Long">
+        SELECT id
+        FROM
+            erp_sale_opportunity a
+        WHERE
+            a.deleted = 0
+            AND a.termination_status = 0
+            AND a.plm_sync_status IS NULL
+    </select>
+
+    <select id="getSystemUserNameById" resultType="java.lang.String">
+        select nickname from system_users where id = #{id}
+    </select>
+</mapper>

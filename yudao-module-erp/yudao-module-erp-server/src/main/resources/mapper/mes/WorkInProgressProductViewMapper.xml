@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.postresql.mes.WorkInProgressProductViewMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+
+    <resultMap id="WorkInProgressProductViewDOMap" type="cn.iocoder.yudao.module.erp.dal.dataobject.mes.WorkInProgressProductViewDO">
+<!--        <result column="id" property="id" jdbcType="BIGINT"/>-->
+        <result column="rcard_no" property="rcardNo" jdbcType="VARCHAR"/>
+        <result column="order_no" property="orderNo" jdbcType="VARCHAR"/>
+        <result column="material_spec" property="materialSpec" jdbcType="VARCHAR"/>
+        <result column="product_code" property="productCode" jdbcType="VARCHAR"/>
+        <result column="route_state" property="routeState" jdbcType="VARCHAR"/>
+        <result column="product_state" property="productState" jdbcType="VARCHAR"/>
+        <result column="rcard_state" property="rcardState" jdbcType="VARCHAR"/>
+        <result column="prev_step_code" property="prevStepCode" jdbcType="VARCHAR"/>
+        <result column="last_step_code" property="lastStepCode" jdbcType="VARCHAR"/>
+        <result column="next_step_code" property="nextStepCode" jdbcType="VARCHAR"/>
+        <result column="last_movein_time" property="lastMoveinTime" jdbcType="VARCHAR"/>
+        <result column="last_moveout_time" property="lastMoveoutTime" jdbcType="VARCHAR"/>
+        <result column="chips_qty" property="chipsQty" jdbcType="VARCHAR"/>
+        <result column="product_model" property="productModel" jdbcType="VARCHAR"/>
+        <result column="product_desc" property="productDesc" jdbcType="VARCHAR"/>
+        <result column="prod_family_code" property="prodFamilyCode" jdbcType="VARCHAR"/>
+        <result column="prod_family_desc" property="prodFamilyDesc" jdbcType="VARCHAR"/>
+        <result column="procedure_code" property="procedureCode" jdbcType="VARCHAR"/>
+        <result column="procedure_desc" property="procedureDesc" jdbcType="VARCHAR"/>
+        <result column="workshop_code" property="workshopCode" jdbcType="VARCHAR"/>
+        <result column="workshop_Desc" property="workshopDesc" jdbcType="VARCHAR"/>
+        <result column="location_code" property="locationCode" jdbcType="VARCHAR"/>
+        <result column="workline_code" property="worklineCode" jdbcType="VARCHAR"/>
+        <result column="workline_Desc" property="worklineDesc" jdbcType="VARCHAR"/>
+        <result column="erp_material_id" property="erpMaterialId" jdbcType="VARCHAR"/>
+        <result column="material_short_code" property="erpMaterialId" jdbcType="VARCHAR"/>
+        <result column="material_code" property="materialCode" jdbcType="VARCHAR"/>
+        <result column="material_name_eng" property="materialNameEng" jdbcType="VARCHAR"/>
+        <result column="material_desc" property="materialDesc" jdbcType="VARCHAR"/>
+        <result column="material_name" property="materialName" jdbcType="VARCHAR"/>
+        <result column="material_model" property="materialModel" jdbcType="VARCHAR"/>
+        <result column="material_unit" property="materialUnit" jdbcType="VARCHAR"/>
+        <result column="material_type" property="materialType" jdbcType="VARCHAR"/>
+    </resultMap>
+
+
+    <select id="selectPageFromView" parameterType="cn.iocoder.yudao.module.erp.controller.admin.mes.vo.WorkInProgressProductPageReqVO"
+        resultMap="WorkInProgressProductViewDOMap">
+        SELECT
+            rcard_no,
+            order_no,
+            material_spec,
+            product_code,
+            route_state,
+            product_state,
+            rcard_state,
+            prev_step_code,
+            last_step_code,
+            next_step_code,
+            last_movein_time,
+            last_moveout_time,
+            chips_qty,
+            product_model,
+            product_desc,
+            prod_family_code,
+            prod_family_desc,
+            procedure_code,
+            procedure_desc,
+            workshop_code,
+            location_code,
+            workline_code,
+            erp_material_id,
+            material_short_code,
+            material_code,
+            material_name_eng,
+            material_desc,
+            material_name,
+            material_model,
+            material_unit,
+            material_type
+        FROM work_in_progress_info_view
+        <where>
+            <if test="orderNo != null">
+                AND order_no = #{orderNo}
+            </if>
+            <if test="productCode != null">
+                AND product_code = #{productCode}
+            </if>
+<!--            <if test="productName != null">-->
+<!--                AND product_name = #{productName}-->
+<!--            </if>-->
+            <if test="productModel != null">
+                AND product_model = #{productModel}
+            </if>
+            <if test="productDesc != null">
+                AND product_desc = #{productDesc}
+            </if>
+            <if test="productState != null">
+                AND product_state = #{productState}
+            </if>
+            <if test="lastStepCode != null">
+                AND last_step_code = #{lastStepCode}
+            </if>
+            <if test="materialModel != null">
+                AND material_model = #{materialModel}
+            </if>
+            <if test="materialModel != null">
+                AND material_model = #{materialModel}
+            </if>
+            <if test="lastMoveinTime != null">
+                AND last_movein_time &gt; TO_TIMESTAMP( #{lastMoveinTime} / 1000)
+            </if>
+        </where>
+    </select>
+
+    <select id="selectListWithPageInfo" resultMap="WorkInProgressProductViewDOMap">
+        SELECT DISTINCT
+            t1.rcard_no,
+            t1.order_no,
+            concat ( t3.prod_family_code, '-', t6.material_model, ' 芯片数:', t2.chips_qty ) material_spec,
+            t1.product_code,
+            t1.route_state,
+            t1.product_state,
+            t1.rcard_state,
+            t1.last_step_code,
+            t1.last_movein_time,
+            t1.last_moveout_time,
+            t2.chips_qty,
+            t2.product_model,
+            t2.product_desc,
+            t3.prod_family_code,
+            t3.prod_family_desc,
+            t4.procedure_code,
+            t4.procedure_desc,
+            t5.workshop_code,
+            t5.location_code,
+            t5.workline_code,
+            t6.erp_material_id,
+            t6.material_short_code,
+            t6.material_code,
+            t6.material_name_eng,
+            t6.material_desc,
+            t6.material_name,
+            t6.material_model,
+            t6.material_unit,
+            t6.material_type,
+            t7.line_desc as workline_desc,
+            t8.workshop_desc
+        FROM
+            wip_rcard_profile t1
+            LEFT JOIN prp_product_parameter t2 ON t1.product_code = t2.product_code
+            LEFT JOIN prp_product_family t3 ON t2.product_family_id = t3.prod_family_id
+            LEFT JOIN prp_procedure t4 ON t1.last_step_code = t4.procedure_code
+            LEFT JOIN wip_rcard_step_data t5 ON t1.last_step_seq = t5.step_seq
+            AND t1.rcard_no = t5.rcard_no
+            LEFT JOIN basic_material t6 ON t1.product_code = t6.material_code
+            LEFT JOIN prp_workline t7 on t5.workline_code = t7.line_code
+            LEFT JOIN prp_workshop t8 on t5.workshop_code = t8.workshop_code
+        <where>
+            AND t1.rcard_state = 'WIP'
+            AND T1.rcard_no NOT LIKE'%SN%'
+            AND t1.rcard_no NOT IN ( SELECT rcard_no FROM wip_isolation WHERE is_lock = 0 )
+            AND t1.last_step_code IS NOT NULL
+            AND t1.last_step_code &lt;&gt; ''
+            <if test="reqVO.orderNo != null">
+                AND order_no = #{reqVO.orderNo}
+            </if>
+            <if test="reqVO.productCode != null">
+                AND product_code = #{reqVO.productCode}
+            </if>
+            <if test="reqVO.productModel != null">
+                AND product_model = #{reqVO.productModel}
+            </if>
+            <if test="reqVO.productDesc != null">
+                AND product_desc = #{reqVO.productDesc}
+            </if>
+            <if test="reqVO.productState != null">
+                AND product_state = #{reqVO.productState}
+            </if>
+            <if test="reqVO.lastStepCode != null">
+                AND last_step_code = #{reqVO.lastStepCode}
+            </if>
+            <if test="reqVO.materialModel != null">
+                AND material_model = #{reqVO.materialModel}
+            </if>
+            <if test="reqVO.materialModel != null">
+                AND material_model = #{reqVO.materialModel}
+            </if>
+            <if test="reqVO.lastMoveinTime != null">
+                AND last_movein_time &gt; TO_TIMESTAMP( #{reqVO.lastMoveinTime} / 1000)
+            </if>
+        </where>
+        ORDER BY t4.procedure_desc DESC
+--         LIMIT ${pageSize} OFFSET ((${pageNo} - 1) * ${pageSize})
+        LIMIT ${pageSize} OFFSET ${offset}
+    </select>
+</mapper>

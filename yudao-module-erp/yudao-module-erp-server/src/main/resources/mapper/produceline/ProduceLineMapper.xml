@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.produceline.ProduceLineMapper">
+
+    <!--
+        一般情况下，尽可能使用 Mapper 进行 CRUD 增删改查即可。
+        无法满足的场景，例如说多表关联查询，才使用 XML 编写 SQL。
+        代码生成器暂时只生成 Mapper XML 文件本身，更多推荐 MybatisX 快速开发插件来生成查询。
+        文档可见：https://www.iocoder.cn/MyBatis/x-plugins/
+     -->
+    <resultMap id="ProduceLineCapacityVOMap" type="cn.iocoder.yudao.module.erp.controller.admin.produceline.vo.ProduceLineCapacityVO">
+        <result column="shop_floor_id" property="shopFloorId" jdbcType="BIGINT"/>
+        <result column="shop_floor_name" property="shopFloorName" jdbcType="VARCHAR"/>
+        <result column="produce_line_id" property="produceLineId" jdbcType="BIGINT"/>
+        <result column="produce_line_code" property="produceLineCode" jdbcType="VARCHAR"/>
+        <result column="produce_line_name" property="produceLineName" jdbcType="VARCHAR"/>
+        <result column="working_procedure_id" property="workingProcedureId" jdbcType="BIGINT"/>
+        <result column="working_procedure_name" property="workingProcedureName" jdbcType="VARCHAR"/>
+        <result column="day_capacity_qty" property="dayCapacityQty" jdbcType="DECIMAL"/>
+        <result column="month_capacity_qty" property="monthCapacityQty" jdbcType="DECIMAL"/>
+        <result column="day_capacity_circuit" property="dayCapacityCircuit" jdbcType="DECIMAL"/>
+        <result column="month_capacity_circuit" property="monthCapacityCircuit" jdbcType="DECIMAL"/>
+        <result column="product_circuit_qty" property="productCircuitQty" jdbcType="INTEGER"/>
+    </resultMap>
+    
+    <sql id="queryCapacityCommonSql">
+        SELECT
+            t.shop_floor_id,
+            sf.`name` AS shop_floor_name,
+            t.produce_line_id,
+            pl.`code` AS produce_line_code,
+            pl.`name` AS produce_line_name,
+            t.working_procedure_id,
+            IFNULL(t.group_name,wp.NAME) AS working_procedure_name,
+            t.day_capacity_qty,
+            t.day_capacity_qty * 28 AS month_capacity_qty,
+            t.day_capacity_circuit,
+            t.day_capacity_circuit * 28 AS month_capacity_circuit,
+            ${productCircuitQty} AS product_circuit_qty
+        FROM(
+            select
+                shop_floor_id,
+                produce_line_id,
+                working_procedure_id,
+                group_name,
+                day_capacity_qty,
+                day_capacity_circuit
+            from (
+                SELECT
+                    shop_floor_id,
+                    produce_line_id,
+                    working_procedure_id,
+                    group_name,
+                    device_qty * day_produce_qty AS day_capacity_qty,
+                    device_qty * day_produce_circuit AS day_capacity_circuit
+                FROM
+                    erp_produce_line_procedure
+                WHERE
+                    shop_floor_id = #{shopFloorId}
+                    AND produce_line_id = #{produceLineId}
+                    AND group_name is null
+                    AND working_procedure_name &lt;&gt; 'ATV'
+                union all
+                select
+                    shop_floor_id,
+                    produce_line_id,
+                    min(working_procedure_id) as working_procedure_id,
+                    group_name,
+                    sum(day_capacity_qty) as day_capacity_qty,
+                    sum(day_capacity_circuit) as day_capacity_circuit
+                from (
+                    SELECT
+                        shop_floor_id,
+                        produce_line_id,
+                        working_procedure_id,
+                        group_name,
+                        device_qty,
+                        day_produce_qty,
+                        day_produce_circuit,
+                        device_qty * day_produce_qty AS day_capacity_qty,
+                        device_qty * day_produce_circuit AS day_capacity_circuit
+                    FROM
+                        erp_produce_line_procedure
+                    WHERE
+                        shop_floor_id = #{shopFloorId}
+                        AND produce_line_id = #{produceLineId}
+                        AND group_name is not null
+                        AND working_procedure_name &lt;&gt; 'ATV'
+                ) g1
+                group by shop_floor_id,produce_line_id,group_name
+            )	g2
+            UNION ALL
+            SELECT
+                a.shop_floor_id,
+                a.produce_line_id,
+                a.working_procedure_id,
+                null as group_name,
+                b.device_qty * b.hour_produce_qty * IFNULL( a.shift_hour_duration, 22 ) AS day_capacity_qty,
+                b.device_qty * b.hour_produce_circuit * IFNULL( a.shift_hour_duration, 22 ) AS day_capacity_circuit
+            FROM
+                erp_produce_line_procedure a
+            JOIN erp_produce_line_procedure_atv b ON a.shop_floor_id = b.shop_floor_id
+                AND a.produce_line_id = b.produce_line_id
+            WHERE
+                a.shop_floor_id = #{shopFloorId}
+                AND a.produce_line_id = #{produceLineId}
+                AND a.working_procedure_name = 'ATV'
+                AND b.id = (
+                    SELECT
+                        id
+                    FROM (
+                        SELECT
+                            id,
+                            abs( product_circuit_qty - ${productCircuitQty} ) AS diff
+                        FROM
+                            erp_produce_line_procedure_atv
+                        WHERE
+                            shop_floor_id = #{shopFloorId}
+                            AND produce_line_id = #{produceLineId}
+                    ) atv
+                    ORDER BY diff ASC
+                    LIMIT 1
+                )
+        ) t
+        LEFT JOIN erp_shop_floor sf ON t.shop_floor_id = sf.ID
+        LEFT JOIN erp_produce_line pl ON t.produce_line_id = pl.ID
+        LEFT JOIN erp_working_procedure wp ON t.working_procedure_id = wp.ID
+    </sql>
+
+    <sql id="queryCapacityDefaultSortSql">
+        ORDER BY day_capacity_qty asc
+    </sql>
+
+    <sql id="limitOneSql">
+        limit 1
+    </sql>
+
+    <!-- 查询产线产能信息 -->
+    <select id="selectProduceLineCapacityList" resultMap="ProduceLineCapacityVOMap">
+        <include refid="queryCapacityCommonSql"/>
+        <include refid="queryCapacityDefaultSortSql"/>
+    </select>
+
+    <!-- 查询最小的产线产能信息 -->
+    <select id="selectMinimalProduceLineCapacity" resultMap="ProduceLineCapacityVOMap">
+        <include refid="queryCapacityCommonSql"/>
+        <include refid="queryCapacityDefaultSortSql"/>
+        <include refid="limitOneSql"/>
+    </select>
+
+</mapper>

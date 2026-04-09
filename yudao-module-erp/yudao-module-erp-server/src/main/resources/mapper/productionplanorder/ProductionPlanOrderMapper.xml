@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.productionplanorder.ProductionPlanOrderMapper">
+
+    <!-- 表字段 -->
+    <sql id="baseColumns">
+        t1.id AS id <!-- 主键ID -->
+        , t1.serial_no AS serialNo <!-- 系统编号（唯一） -->
+        , t1.production_plan_no AS productionPlanNo <!-- 关联的生产计划单编号 -->
+        , t1.order_no AS orderNo <!-- 内部订单编号（唯一） -->
+        , t1.customer_name AS customerName <!-- 客户名称 -->
+        , t1.customer_code AS customerCode <!-- 客户代码（关联客户表） -->
+        , t1.customer_order_no AS customerOrderNo <!-- 客户原始订单号 -->
+        , t1.order_type AS orderType <!-- 下单类型：1-样品 2-量产 3-补单 -->
+        , t1.material_code AS materialCode <!-- 物料编码（关联物料表） -->
+        , t1.material_name AS materialName <!-- 物料名称 -->
+        , t1.spec_model AS specModel <!-- 规格型号描述 -->
+        , t1.unit AS unit <!-- 计量单位（如：Pcs、个） -->
+        , t1.shipment_notes AS shipmentNotes <!-- 出货特殊要求备注 -->
+        , t1.order_qty AS orderQty <!-- 客户订单数量 -->
+        , t1.plan_qty AS planQty <!-- 计划下单数量 -->
+        , t1.remaining_qty AS remainingQty <!-- 剩余待交付数量 -->
+        , t1.estimated_delivery_date AS estimatedDeliveryDate <!-- 客户预估提货日期 -->
+        , t1.plan_date AS planDate <!-- 计划下单日期 -->
+        , t1.approval_status AS approvalStatus <!-- 审批状态：0-待提交 1-审核中 2-已通过 3-已拒绝 -->
+        , t1.general_notes AS generalNotes <!-- 通用备注信息 -->
+        , t1.creator AS creator <!-- 创建者 -->
+        , t1.create_time AS createTime <!-- 创建时间 -->
+        , t1.updater AS updater <!-- 更新者 -->
+        , t1.update_time AS updateTime <!-- 更新时间 -->
+        , t1.deleted AS deleted <!-- 是否删除 -->
+        , t1.tenant_id AS tenantId <!-- 租户编号 -->
+    </sql>
+
+    <sql id="new_base_columns">
+        id, serial_no, production_plan_no, order_no, customer_name, customer_code, customer_order_no, order_type, material_code, material_name,
+        spec_model, unit, shipment_notes, order_qty, plan_qty, remaining_qty, estimated_delivery_date, plan_date, approval_status, general_notes,
+        order_status, creator, create_time, updater, update_time, deleted, tenant_id, crm_id,order_time,sale_user_name,status,close_status,total_count,
+        total_product_price,total_tax_price,summary,out_count,return_count,king_creator,sale_contract_no,product_line,customer_material_code,customer_material_name,
+        real_time_stock,unit_price,requested_delivery_date,plan_delivery_date,requested_delivery_qty,priority,scheduled_qty,kitted_qty,online_time,output_time,
+        workshop_id,produce_line_id,manual_stock,data_type,schedule_state,entryid,requested_good_date
+    </sql>
+
+    <resultMap id="NewBaseProductionPlanOrderResultMap" type="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderRespVO">
+        <result property="id" column="id" />
+        <result property="serialNo" column="serial_no" />
+        <result property="productionPlanNo" column="production_plan_no" />
+        <result property="orderNo" column="order_no" />
+        <result property="customerName" column="customer_name" />
+        <result property="customerCode" column="customer_code" />
+        <result property="customerOrderNo" column="customer_order_no" />
+        <result property="orderType" column="order_type" />
+        <result property="materialCode" column="material_code" />
+        <result property="materialName" column="material_name" />
+
+        <result property="specModel" column="spec_model" />
+        <result property="unit" column="unit" />
+        <result property="shipmentNotes" column="shipment_notes" />
+        <result property="orderQty" column="order_qty" />
+        <result property="planQty" column="plan_qty" />
+        <result property="remainingQty" column="remaining_qty" />
+        <result property="estimatedDeliveryDate" column="estimated_delivery_date" />
+        <result property="planDate" column="plan_date" />
+        <result property="approvalStatus" column="approval_Status" />
+        <result property="generalNotes" column="general_Notes" />
+
+        <result property="orderStatus" column="order_status" />
+<!--        <result property="creator" column="creator" />-->
+        <result property="createTime" column="create_time" />
+<!--        <result property="updater" column="updater" />-->
+<!--        <result property="updateTime" column="update_time" />-->
+<!--        <result property="deleted" column="deleted" />-->
+<!--        <result property="tenantId" column="tenant_id" />-->
+<!--        <result property="crmId" column="crm_id" />-->
+        <result property="orderTime" column="order_time" />
+        <result property="saleUserName" column="sale_user_name" />
+        <result property="status" column="status" />
+        <result property="closeStatus" column="close_status" />
+        <result property="totalCount" column="total_count" />
+        <result property="totalProductPrice" column="total_product_price" />
+        <result property="totalTaxPrice" column="total_tax_price" />
+        <result property="summary" column="summary" />
+        <result property="outCount" column="out_count" />
+        <result property="returnCount" column="return_count" />
+        <result property="kingCreator" column="king_creator" />
+        <result property="saleContractNo" column="sale_contract_no" />
+        <result property="productLine" column="product_line" />
+        <result property="customerMaterialCode" column="customer_material_code" />
+        <result property="customerMaterialName" column="customer_material_name" />
+        <result property="realTimeStock" column="real_time_stock" />
+        <result property="unitPrice" column="unit_price" />
+        <result property="requestedDeliveryDate" column="requested_delivery_date" />
+        <result property="planDeliveryDate" column="plan_delivery_date" />
+        <result property="requestedDeliveryQty" column="requested_delivery_qty" />
+        <result property="priority" column="priority" />
+        <result property="scheduledQty" column="scheduled_qty" />
+        <result property="kittedQty" column="kitted_qty" />
+        <result property="onlineTime" column="online_time" />
+        <result property="outputTime" column="output_time" />
+        <result property="workshopId" column="workshop_id" />
+        <result property="produceLineId" column="produce_line_id" />
+        <result property="manualStock" column="manual_stock" />
+        <result property="dataType" column="data_type"/>
+        <result property="scheduleState" column="schedule_state"/>
+        <result property="entryid" column="entryid"/>
+        <result property="requestedGoodDate" column="requested_good_date"/>
+    </resultMap>
+
+    <!-- 字段映射 -->
+    <resultMap type="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderRespVO" id="erpProductionPlanOrderMap">
+        <result property="id" column="id" />
+        <result property="serialNo" column="serial_no" />
+        <result property="productionPlanNo" column="production_plan_no" />
+        <result property="orderNo" column="order_no" />
+        <result property="customerName" column="customer_name" />
+        <result property="customerCode" column="customer_code" />
+        <result property="customerOrderNo" column="customer_order_no" />
+        <result property="orderType" column="order_type" />
+        <result property="materialCode" column="material_code" />
+        <result property="materialName" column="material_name" />
+        <result property="specModel" column="spec_model" />
+        <result property="unit" column="unit" />
+        <result property="shipmentNotes" column="shipment_notes" />
+        <result property="orderQty" column="order_qty" />
+        <result property="planQty" column="plan_qty" />
+        <result property="remainingQty" column="remaining_qty" />
+        <result property="estimatedDeliveryDate" column="estimated_delivery_date" />
+        <result property="planDate" column="plan_date" />
+        <result property="approvalStatus" column="approval_status" />
+        <result property="generalNotes" column="general_notes" />
+<!--        <result property="creator" column="creator" />-->
+        <result property="createTime" column="create_time" />
+<!--        <result property="updater" column="updater" />-->
+<!--        <result property="updateTime" column="update_time" />-->
+<!--        <result property="deleted" column="deleted" />-->
+<!--        <result property="tenantId" column="tenant_id" />-->
+    </resultMap>
+
+    <resultMap id="ProductionPlanOrderScheduleCalcVOMap" type="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderScheduleCalcVO">
+        <result column="id" property="id" jdbcType="BIGINT"/>
+        <result column="serial_no" property="serialNo" jdbcType="VARCHAR"/>
+        <result column="production_Plan_No" property="productionPlanNo" jdbcType="VARCHAR"/>
+        <result column="order_No" property="orderNo" jdbcType="VARCHAR"/>
+        <result column="customer_Name" property="customerName" jdbcType="VARCHAR"/>
+        <result column="customer_Code" property="customerCode" jdbcType="VARCHAR"/>
+        <result column="customer_Order_No" property="customerOrderNo" jdbcType="VARCHAR"/>
+        <result column="order_Type" property="orderType" jdbcType="TINYINT"/>
+        <result column="material_Code" property="materialCode" jdbcType="VARCHAR"/>
+        <result column="material_Name" property="materialName" jdbcType="VARCHAR"/>
+        <result column="material_Name" property="materialName" jdbcType="VARCHAR"/>
+        <result column="spec_Model" property="specModel" jdbcType="VARCHAR"/>
+        <result column="unit" property="unit" jdbcType="VARCHAR"/>
+        <result column="shipment_Notes" property="shipmentNotes" jdbcType="VARCHAR"/>
+        <result column="order_Qty" property="orderQty" jdbcType="INTEGER"/>
+        <result column="plan_Qty" property="planQty" jdbcType="INTEGER"/>
+        <result column="remaining_Qty" property="remainingQty" jdbcType="INTEGER"/>
+        <result column="estimated_Delivery_Date" property="estimatedDeliveryDate" jdbcType="VARCHAR"/>
+        <result column="plan_Date" property="planDate" jdbcType="VARCHAR"/>
+        <result column="approval_Status" property="approvalStatus" jdbcType="TINYINT"/>
+        <result column="general_Notes" property="generalNotes" jdbcType="VARCHAR"/>
+        <result column="source_material_code" property="sourceMaterialCode" jdbcType="VARCHAR"/>
+        <result column="source_material_name" property="sourceMaterialName" jdbcType="VARCHAR"/>
+        <result column="chip_Channels" property="chipChannels" jdbcType="INTEGER"/>
+        <result column="shell_Type" property="shellType" jdbcType="VARCHAR"/>
+        <result column="workShop" property="workShop" jdbcType="VARCHAR"/>
+        <result column="chipType" property="chipType" jdbcType="VARCHAR"/>
+        <result column="series" property="series" jdbcType="VARCHAR"/>
+        <result column="product_Series" property="productSeries" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="conditionSql">
+        <where>
+            AND deleted = 0
+            AND material_Code like 'D01AA%'
+            <if test="orderNo != null and orderNo != ''">
+                AND order_no LIKE CONCAT('%',#{orderNo},'%')
+            </if>
+            <if test="materialCode != null and materialCode != ''">
+                AND material_Code LIKE CONCAT('%',#{materialCode},'%')
+            </if>
+            <if test="specModel != null and specModel != ''">
+                AND spec_Model LIKE CONCAT('%',#{specModel},'%')
+            </if>
+            <if test="orderStatus != null">
+                AND order_Status = #{orderStatus}
+            </if>
+            <if test="scheduleState != null">
+                AND schedule_state = #{scheduleState}
+            </if>
+            <if test="dataType != null">
+                AND data_type = #{dataType}
+            </if>
+            <if test="estimatedDeliveryDate != null and estimatedDeliveryDate.length > 0">
+                AND estimated_delivery_date &gt;= #{estimatedDeliveryDate[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                AND estimated_delivery_date &lt;= #{estimatedDeliveryDate[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+            </if>
+            <if test="requestedDeliveryDate != null and requestedDeliveryDate.length > 0">
+                AND requested_delivery_date &gt;= #{requestedDeliveryDate[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                AND requested_delivery_date &lt;= #{requestedDeliveryDate[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+            </if>
+            <if test="requestedGoodDate != null and requestedGoodDate.length > 0">
+                AND requested_good_date &gt;= #{requestedGoodDate[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                AND requested_good_date &lt;= #{requestedGoodDate[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+            </if>
+            <if test="onlineTime != null and onlineTime.length > 0">
+                AND EXISTS(
+                  SELECT 1 FROM erp_production_plan_order_schedule s WHERE s.plan_order_id = t1.id
+                  AND s.online_time &gt;= #{onlineTime[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                  AND s.online_time &lt;= #{onlineTime[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                )
+            </if>
+            <if test="outputTime != null and outputTime.length > 0">
+                AND EXISTS(
+                  SELECT 1 FROM erp_production_plan_order_schedule s WHERE s.plan_order_id = t1.id
+                  AND s.output_time &gt;= #{outputTime[0], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                  AND s.output_time &lt;= #{outputTime[1], jdbcType=VARCHAR, typeHandler=org.apache.ibatis.type.StringTypeHandler}
+                )
+            </if>
+            <if test="materialCodeList != null and materialCodeList.size() > 0">
+                AND material_code IN
+                <foreach item="matCode" index="index" collection="materialCodeList" open="(" separator="," close=")">
+                    #{matCode}
+                </foreach>
+            </if>
+        </where>
+    </sql>
+
+    <sql id="sortSql">
+        <if test="sortingFields != null and sortingFields.size() > 0">
+            ORDER BY
+            <foreach index="index" item="stField" collection="sortingFields" open="" separator="," close="">
+                ${stField.field} ${stField.order}
+            </foreach>
+        </if>
+        <if test="sortingFields == null or sortingFields.size() == 0">
+            ORDER BY t1.id DESC
+        </if>
+    </sql>
+
+    <sql id="pageSql">
+        <if test="pageSize != null and pageSize >= 0">
+            LIMIT ${pageSize} OFFSET ${pageOffset}
+        </if>
+    </sql>
+
+    <select id="selectListByCustom" resultMap="NewBaseProductionPlanOrderResultMap" parameterType="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderPageReqVO">
+        select <include refid="new_base_columns"/>,
+        case
+            when order_status = 1 then 0
+            when order_status = 5 then 1
+            when order_status = 0 then 2
+            when order_status = 2 then 3
+            when order_status = 3 then 4
+            when order_status = 4 then 5
+        end order_status_sort
+        from erp_production_plan_order t1
+        <include refid="conditionSql"/>
+        <include refid="sortSql"/>
+        <include refid="pageSql"/>
+    </select>
+
+    <select id="selectCountByCustom" resultType="java.lang.Long" parameterType="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderPageReqVO">
+        select count(1) from erp_production_plan_order t1
+        <include refid="conditionSql"/>
+    </select>
+
+    <select id="getScheduleCalcProductionPlanOrderList" resultMap="ProductionPlanOrderScheduleCalcVOMap">
+        SELECT
+            o.id,
+            o.serial_no,
+            o.production_plan_no,
+            o.order_No,
+            o.customer_Code,
+            o.customer_Name,
+            o.customer_order_no,
+            o.material_Code,
+            o.material_Name,
+            o.spec_model,
+            o.unit,
+            o.shipment_notes,
+            o.order_qty,
+            o.plan_qty,
+            o.remaining_qty,
+            o.estimated_delivery_date,
+            o.plan_date,
+            o.approval_status,
+            o.general_notes,
+            p.material_code as source_material_code,
+            p.`name` as source_material_name,
+            p.chip_channels,
+            p.shell_type,
+            p.workshop,
+            p.chip_type,
+            p.series,
+            p.product_series
+        FROM
+            erp_production_plan_order o
+                LEFT JOIN erp_product p ON o.material_Code = p.material_code AND p.workshop NOT IN ( 'CW', '蓝光' )
+        WHERE
+            o.estimated_delivery_date &gt;= DATE_FORMAT( NOW(), '%Y-%m%-%d' )
+            and o.estimated_delivery_date &lt;= DATE_FORMAT(DATE_ADD(NOW(),INTERVAL 60 DAY),'%Y-%m%-%d')
+            and not EXISTS(
+                select 1 from erp_schedule_order so where so.work_no = o.serial_no
+            )
+        -- and p.material_Code is not null
+        ORDER BY
+            o.estimated_delivery_date ASC
+    </select>
+    <!-- where 标签 -->
+    <sql id="where"> WHERE 1 = 1 </sql>
+
+    <!-- 根据id查询 -->
+    <select id="getById" resultType="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderRespVO">
+        SELECT
+        <include refid="baseColumns"/>
+        <!-- 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,-->
+        FROM
+        erp_production_plan_order AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        <!-- LEFT JOIN TABLE_NAME ON  -->
+        WHERE
+        t1.id = #{id}
+    </select>
+
+<!--    查询生产计划单产品列表-->
+<!--    <select id="qyProductionPlanOrderPruductList"-->
+<!--            resultType="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderPruductVO">-->
+
+<!--        SELECT-->
+<!--        t1.id AS id &lt;!&ndash; 主键ID &ndash;&gt;-->
+<!--        , t1.material_code AS materialCode &lt;!&ndash; 物料编码 &ndash;&gt;-->
+<!--        , t1.serial_no AS serialNo &lt;!&ndash; 系统编号（唯一） &ndash;&gt;-->
+<!--        , t1.production_plan_no AS productionPlanNo &lt;!&ndash; 关联的生产计划单编号 &ndash;&gt;-->
+<!--        , t1.order_no AS orderNo &lt;!&ndash; 内部订单编号（唯一） &ndash;&gt;-->
+<!--        , t1.customer_name AS customerName &lt;!&ndash; 客户名称 &ndash;&gt;-->
+<!--        , t1.customer_code AS customerCode &lt;!&ndash; 客户代码（关联客户表） &ndash;&gt;-->
+<!--        , t1.customer_order_no AS customerOrderNo &lt;!&ndash; 客户原始订单号 &ndash;&gt;-->
+<!--        , t1.order_type AS orderType &lt;!&ndash; 下单类型：1-样品 2-量产 3-补单 &ndash;&gt;-->
+<!--        , t1.spec_model AS specModel &lt;!&ndash; 规格型号描述 &ndash;&gt;-->
+<!--        , t1.unit AS unit &lt;!&ndash; 计量单位（如：Pcs、个） &ndash;&gt;-->
+<!--        , t1.shipment_notes AS shipmentNotes &lt;!&ndash; 出货特殊要求备注 &ndash;&gt;-->
+<!--        , t1.order_qty AS orderQty &lt;!&ndash; 客户订单数量 &ndash;&gt;-->
+<!--        , t1.plan_qty AS planQty &lt;!&ndash; 计划下单数量 &ndash;&gt;-->
+<!--        , t1.remaining_qty AS remainingQty &lt;!&ndash; 剩余待交付数量 &ndash;&gt;-->
+<!--        , t1.estimated_delivery_date AS estimatedDeliveryDate &lt;!&ndash; 客户预估提货日期 &ndash;&gt;-->
+<!--        , t1.plan_date AS planDate &lt;!&ndash; 计划下单日期 &ndash;&gt;-->
+<!--        , t1.approval_status AS approvalStatus &lt;!&ndash; 审批状态：0-待提交 1-审核中 2-已通过 3-已拒绝 &ndash;&gt;-->
+<!--        , t1.general_notes AS generalNotes &lt;!&ndash; 通用备注信息 &ndash;&gt;-->
+<!--        , t1.creator AS creator-->
+
+<!--        , t1.material_name AS materialName &lt;!&ndash; 物料名称 &ndash;&gt;-->
+<!--        , t2.standard AS standard &lt;!&ndash; 规格型号 &ndash;&gt;-->
+<!--        , t2.chip_channels AS chipChannels &lt;!&ndash; 芯片路数 &ndash;&gt;&lt;!&ndash; 创建者 &ndash;&gt;-->
+<!--        , t2.shell_type AS shellType &lt;!&ndash; 壳体类型 &ndash;&gt;-->
+<!--        FROM-->
+<!--        erp_production_plan_order AS t1 &lt;!&ndash; 默认当前表别名t1 不要改动 &ndash;&gt;-->
+<!--        LEFT JOIN erp_product t2 ON t1.material_code = t2.material_code-->
+<!--        WHERE NULLIF(TRIM(t1.estimated_delivery_date), '') IS NOT NULL-->
+<!--        AND t1.order_status = 0-->
+<!--        AND t1.approval_status = 3-->
+<!--        <if test="ids!=null and ids.size() > 0 ">-->
+<!--            AND t1.id in-->
+<!--            <foreach item="item" index="index" collection="ids"-->
+<!--                     open="(" close=")" separator=",">-->
+<!--                #{item}-->
+<!--            </foreach>-->
+<!--        </if>-->
+
+<!--    </select>-->
+
+    <select id="qyProductionPlanOrderPruductList"
+            resultType="cn.iocoder.yudao.module.erp.controller.admin.productionplanorder.vo.ProductionPlanOrderPruductVO">
+
+        SELECT
+        t1.id AS id <!-- 主键ID -->
+        , t1.material_code AS materialCode <!-- 物料编码 -->
+        , t1.serial_no AS serialNo <!-- 系统编号（唯一） -->
+        , t1.production_plan_no AS productionPlanNo <!-- 关联的生产计划单编号 -->
+        , t1.order_no AS orderNo <!-- 内部订单编号（唯一） -->
+        , t1.customer_name AS customerName <!-- 客户名称 -->
+        , t1.customer_code AS customerCode <!-- 客户代码（关联客户表） -->
+        , t1.customer_order_no AS customerOrderNo <!-- 客户原始订单号 -->
+        , t1.order_type AS orderType <!-- 下单类型：1-样品 2-量产 3-补单 -->
+        , t1.spec_model AS specModel <!-- 规格型号描述 -->
+        , t1.unit AS unit <!-- 计量单位（如：Pcs、个） -->
+        , t1.shipment_notes AS shipmentNotes <!-- 出货特殊要求备注 -->
+        , t1.order_qty AS orderQty <!-- 客户订单数量 -->
+        , t1.plan_qty AS planQty <!-- 计划下单数量 -->
+        , t1.remaining_qty AS remainingQty <!-- 剩余待交付数量 -->
+        , t1.estimated_delivery_date AS estimatedDeliveryDate <!-- 客户预估提货日期 -->
+        , t1.plan_date AS planDate <!-- 计划下单日期 -->
+        , t1.approval_status AS approvalStatus <!-- 审批状态：0-待提交 1-审核中 2-已通过 3-已拒绝 -->
+        , t1.general_notes AS generalNotes <!-- 通用备注信息 -->
+        , t1.creator AS creator
+        , t1.requested_delivery_qty AS requestedDeliveryQty
+        , t1.requested_delivery_date AS requestedDeliveryDate
+        , t1.priority AS priority
+        , t1.scheduled_qty AS scheduledQty
+         ,t1.produce_line_id AS produceLineId
+         ,t1.manual_stock AS manualStock
+        ,t1.requested_good_date AS requestedGoodDate
+        , t1.material_name AS materialName <!-- 物料名称 -->
+        , t2.standard AS standard <!-- 规格型号 -->
+        , t2.chip_channels AS chipChannels <!-- 芯片路数 --><!-- 创建者 -->
+        ,   CASE
+        -- 第一步：判断字段非空
+        WHEN t2.shell_type IS NULL
+        OR t2.shell_type = '' THEN
+        t2.shell_type
+        -- 第二步：判断是否包含 "-"
+        WHEN LOCATE('-', t2.shell_type) > 0 THEN
+        SUBSTRING(t2.shell_type, 1, LOCATE('-', t2.shell_type) - 1)
+        -- 第三步：无 "-" 则返回原值
+        ELSE
+        t2.shell_type
+        END AS shellTypeUnify<!-- 壳体类型精简 -->
+        ,t1.entryid
+        , t2.shell_type AS shellType <!-- 壳体类型 -->
+        FROM
+        erp_production_plan_order AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        LEFT JOIN erp_product t2 ON t1.material_code = t2.material_code
+        WHERE
+         t1.material_Code like 'D01AA%'
+        AND t1.deleted = 0
+        AND t1.schedule_state = 1
+        AND t1.produce_line_id IS NOT NULL
+        <if test="ids!=null and ids.size() > 0 ">
+            AND t1.id in
+            <foreach item="item" index="index" collection="ids"
+                     open="(" close=")" separator=",">
+                #{item}
+            </foreach>
+        </if>
+        order by t1.requested_good_date  asc
+    </select>
+
+    <sql id="summarySql">
+        select T2.* from (select
+            MIN(T.id) id,
+            T.material_code,
+            MIN(T.material_name) material_name,
+            MIN(T.spec_model) spec_model,
+            IFNULL(SUM(T.order_qty), 0) order_qty,
+            IFNULL(SUM(T.plan_qty), 0) plan_qty,
+            IFNULL(SUM(T.remaining_qty), 0) remaining_qty,
+            MIN(T.estimated_delivery_date ) estimated_delivery_date,
+            MIN(T.plan_date ) plan_date,
+            MIN(T.order_time ) order_time,
+            IFNULL(SUM(T.total_count), 0) total_count,
+            IFNULL(SUM(T.total_product_price), 0) total_product_price,
+            IFNULL(SUM(T.total_tax_price), 0) total_tax_price,
+            MIN(T.product_line ) product_line,
+            IFNULL(SUM(T.real_time_stock), 0) real_time_stock,
+            MIN(T.unit_price ) unit_price,
+            MIN(T.requested_delivery_date ) requested_delivery_date,
+            MIN(T.plan_delivery_date ) plan_delivery_date,
+            IFNULL(SUM(T.requested_delivery_qty), 0) requested_delivery_qty,
+            IFNULL(SUM(T.scheduled_qty), 0) scheduled_qty,
+            IFNULL(SUM(T.kitted_qty), 0) kitted_qty,
+            MIN(T.online_time ) online_time,
+            MAX(T.output_time ) output_time,
+            MIN(T.priority ) priority,
+            MIN(T.workshop_id) workshop_id,
+            MIN(T.produce_line_id) produce_line_id,
+            IFNULL(SUM(T.manual_stock), 0) manual_stock,
+            GROUP_CONCAT(T.entryid) entryid
+        from
+        (select <include refid="new_base_columns"/>,
+            case
+            when order_status = 1 then 0
+            when order_status = 5 then 1
+            when order_status = 0 then 2
+            when order_status = 2 then 3
+            when order_status = 3 then 4
+            when order_status = 4 then 5
+            end order_status_sort
+        from erp_production_plan_order t1
+    </sql>
+
+    <sql id="planOrderSql">
+        <include refid="summarySql"/>
+        <include refid="conditionSql"/>
+        AND t1.order_status = 0
+        <include refid="sortSql"/> ) T
+        group by
+            T.material_code)
+        T2
+        order by T2.priority asc,T2.requested_delivery_date  asc
+    </sql>
+
+<!--    获得生产计划汇总分页-->
+    <select id="selectListSummary"
+            resultType="cn.iocoder.yudao.module.erp.dal.dataobject.productionplanorder.ProductionPlanOrderDO">
+        <include refid="planOrderSql"/>
+        <include refid="pageSql"/>
+    </select>
+
+    <select id="selectListSummaryByMaterialCodes" resultType="cn.iocoder.yudao.module.erp.dal.dataobject.productionplanorder.ProductionPlanOrderDO">
+        <include refid="summarySql"/>
+        <where>
+            AND deleted = 0
+            AND material_Code like 'D01AA%'
+            AND t1.order_status = 0
+            <if test="materialCodeList != null and materialCodeList.size() > 0">
+                and t1.material_code in
+                <foreach item="item" index="index" collection="materialCodeList"
+                         open="(" close=")" separator=",">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="materialCodeList == null or materialCodeList.size() == 0">
+                AND 1=2
+            </if>
+        </where>
+        ) T group by T.material_code ) T2
+    </select>
+
+<!--    获取生产计划单汇总列表条数-->
+    <select id="selectCountSummary" resultType="java.lang.Long">
+        select count(1) from (
+        <include refid="planOrderSql"/>) TT
+    </select>
+</mapper>

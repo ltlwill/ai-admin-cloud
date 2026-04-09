@@ -1,0 +1,30 @@
+## 阶段1：构建阶段（使用Maven+JDK17镜像打包）
+## FROM maven:3.9-openjdk-17 AS build ## not find error
+FROM maven:3.9-eclipse-temurin-17 AS build
+RUN mkdir -p /app
+WORKDIR /app
+# 复制pom.xml和源码
+COPY pom.xml .
+COPY src ./src
+# 打包（跳过测试）
+RUN mvn clean package -DskipTests
+
+# 阶段2：运行阶段（轻量镜像)
+## 基础镜像使用JDK17
+FROM eclipse-temurin:17-jre
+## 创建目录，并使用它作为工作目录
+RUN mkdir -p /app
+WORKDIR /app
+## 从构建阶段复制JAR包
+COPY --from=build /app/target/*.jar app.jar
+## 设置 TZ 时区
+ENV TZ=Asia/Shanghai
+## 设置 JAVA_OPTS 环境变量，可通过 docker run -e "JAVA_OPTS=" 进行覆盖
+ENV JAVA_OPTS="-Xms1024M -Xmx2048M -Djava.security.egd=file:/dev/./urandom -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai"
+## 应用参数
+ENV ARGS="--spring.profiles.active=dev --server.port=48081"
+## 暴露后端项目的 48081 端口
+EXPOSE 48081
+
+## 启动后端项目
+CMD java ${JAVA_OPTS} -jar app.jar $ARGS

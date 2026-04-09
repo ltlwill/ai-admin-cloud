@@ -1,0 +1,1 @@
+java -Dfile.encoding=UTF-8 -Xms1024m -Xmx2048m -jar target/yudao-server.jar

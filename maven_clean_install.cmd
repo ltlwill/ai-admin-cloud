@@ -1,0 +1,1 @@
+mvn clean install -Dmaven.test.skip=true -s D:\softwareInstall\apache-maven\apache-maven-3.9.9\conf\settings-aliyun.xml

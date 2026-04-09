@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.yudao.module.erp.dal.mysql.stkinventory.StkInventoryMapper">
+
+    <!-- 表字段 -->
+    <sql id="baseColumns">
+        t1.FID AS fid <!-- 主键ID -->
+        , t1.FSTOCKORGID AS fstockorgid <!-- 库存组织 -->
+        , t1.FKEEPERTYPEID AS fkeepertypeid <!-- 保管者类型 -->
+        , t1.FKEEPERID AS fkeeperid <!-- 保管者编码 -->
+        , t1.FOWNERTYPEID AS fownertypeid <!-- 货主类型 -->
+        , t1.FOWNERID AS fownerid <!-- 货主编码 -->
+        , t1.FSTOCKID AS fstockid <!-- 仓库编码 -->
+        , t1.FSTOCKLOCID AS fstocklocid <!-- 仓位 -->
+        , t1.FAUXPROPID AS fauxpropid <!-- 辅助属性 -->
+        , t1.FSTOCKSTATUSID AS fstockstatusid <!-- 库存状态 -->
+        , t1.FLOT AS flot <!-- 批号 -->
+        , t1.FBOMID AS fbomid <!-- BOM版本 -->
+        , t1.FMTONO AS fmtono <!-- 计划跟踪号 -->
+        , t1.FPROJECTNO AS fprojectno <!-- 项目编号 -->
+        , t1.FPRODUCEDATE AS fproducedate <!-- 生产日期 -->
+        , t1.FEXPIRYDATE AS fexpirydate <!-- 有效期至 -->
+        , t1.FBASEUNITID AS fbaseunitid <!-- 基本单位 -->
+        , t1.FBASEQTY AS fbaseqty <!-- 库存量(基本单位) -->
+        , t1.FBASELOCKQTY AS fbaselockqty <!-- 预留量(基本单位) -->
+        , t1.FSECQTY AS fsecqty <!-- 库存量(库存辅单位) -->
+        , t1.FSECLOCKQTY AS fseclockqty <!-- 预留量(辅单位) -->
+        , t1.FSTOCKUNITID AS fstockunitid <!-- 库存主单位 -->
+        , t1.FMATERIALID AS fmaterialid <!-- 物料编码 -->
+        , t1.FQTY AS fqty <!-- 库存量(主单位) -->
+        , t1.FLOCKQTY AS flockqty <!-- 预留量(主单位) -->
+        , t1.FSECUNITID AS fsecunitid <!-- 库存辅单位 -->
+        , t1.FOBJECTTYPEID AS fobjecttypeid <!-- 待分配 -->
+        , t1.FBASEAVBQTY AS fbaseavbqty <!-- 可用量(基本单位) -->
+        , t1.FAVBQTY AS favbqty <!-- 可用量(主单位) -->
+        , t1.FSECAVBQTY AS fsecavbqty <!-- 可用量(库存辅单位) -->
+        , t1.FUPDATETIME AS fupdatetime <!-- 最后更新日期 -->
+        , t1.FCOMBINEID AS fcombineid <!-- 待分配 -->
+        , t1.FISEFFECTIVED AS fiseffectived <!-- 待分配 -->
+        , t1.FLASTMODIFY AS flastmodify <!-- 最后修改日期 -->
+    </sql>
+
+    <!-- 字段映射 -->
+    <resultMap type="cn.iocoder.yudao.module.erp.controller.admin.stkinventory.vo.StkInventoryRespVO" id="tStkInventoryMap">
+        <result property="fid" column="FID" />
+        <result property="fstockorgid" column="FSTOCKORGID" />
+        <result property="fkeepertypeid" column="FKEEPERTYPEID" />
+        <result property="fkeeperid" column="FKEEPERID" />
+        <result property="fownertypeid" column="FOWNERTYPEID" />
+        <result property="fownerid" column="FOWNERID" />
+        <result property="fstockid" column="FSTOCKID" />
+        <result property="fstocklocid" column="FSTOCKLOCID" />
+        <result property="fauxpropid" column="FAUXPROPID" />
+        <result property="fstockstatusid" column="FSTOCKSTATUSID" />
+        <result property="flot" column="FLOT" />
+        <result property="fbomid" column="FBOMID" />
+        <result property="fmtono" column="FMTONO" />
+        <result property="fprojectno" column="FPROJECTNO" />
+        <result property="fproducedate" column="FPRODUCEDATE" />
+        <result property="fexpirydate" column="FEXPIRYDATE" />
+        <result property="fbaseunitid" column="FBASEUNITID" />
+        <result property="fbaseqty" column="FBASEQTY" />
+        <result property="fbaselockqty" column="FBASELOCKQTY" />
+        <result property="fsecqty" column="FSECQTY" />
+        <result property="fseclockqty" column="FSECLOCKQTY" />
+        <result property="fstockunitid" column="FSTOCKUNITID" />
+        <result property="fmaterialid" column="FMATERIALID" />
+        <result property="fqty" column="FQTY" />
+        <result property="flockqty" column="FLOCKQTY" />
+        <result property="fsecunitid" column="FSECUNITID" />
+        <result property="fobjecttypeid" column="FOBJECTTYPEID" />
+        <result property="fbaseavbqty" column="FBASEAVBQTY" />
+        <result property="favbqty" column="FAVBQTY" />
+        <result property="fsecavbqty" column="FSECAVBQTY" />
+        <result property="fupdatetime" column="FUPDATETIME" />
+        <result property="fcombineid" column="FCOMBINEID" />
+        <result property="fiseffectived" column="FISEFFECTIVED" />
+        <result property="flastmodify" column="FLASTMODIFY" />
+    </resultMap>
+
+    <!-- where 标签 -->
+    <sql id="where"> WHERE 1 = 1 </sql>
+
+    <!-- 根据id查询 -->
+    <select id="getById" resultType="cn.iocoder.yudao.module.erp.controller.admin.stkinventory.vo.StkInventoryRespVO">
+        SELECT
+        <include refid="baseColumns"/>
+        <!-- 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,-->
+        FROM
+        T_STK_INVENTORY AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        LEFT JOIN T_BD_MATERIAL t2 ON t1.FMATERIALID = t2.FMATERIALID
+        WHERE
+        t1.id = #{id}
+    </select>
+
+    <!-- 分页查询 -->
+    <select id="searchTStkInventoryPageList" resultType="cn.iocoder.yudao.module.erp.controller.admin.stkinventory.vo.StkInventoryRespVO">
+        SELECT
+        <include refid="baseColumns"/>
+        <!-- 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,-->
+        FROM
+        T_STK_INVENTORY AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        <!-- LEFT JOIN TABLE_NAME ON  -->
+        <include refid="where"/>
+        <!-- 如果没有status字段去掉  -->
+
+    </select>
+
+<!--    查询库存-->
+    <select id="qyStkInventoryScheduleList"
+            resultType="cn.iocoder.yudao.module.erp.controller.admin.stkinventory.vo.StkInventorySchedulePlanRespVO">
+        SELECT
+        t2.FNUMBER AS fnumber,
+        t1.FBASEQTY AS fbaseqty
+        <!-- 可以增加 VO 类里其他表关联字段 注意在<include>后面加逗号 ,-->
+        FROM
+        T_STK_INVENTORY AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        LEFT JOIN T_BD_MATERIAL t2 ON t1.FMATERIALID = t2.FMATERIALID
+        <include refid="where"/>
+        AND t1.FSTOCKLOCID = 0
+        <if test="materialCodes != null and materialCodes != ''">
+        AND t2.FNUMBER in
+            <foreach collection="materialCodes" item="item" index="index" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+
+        </if>
+    </select>
+
+    <select id="qyStkInventoryListPage"
+            resultType="cn.iocoder.yudao.module.erp.controller.admin.stkinventory.vo.StkInventoryRespVO">
+        SELECT
+        <include refid="baseColumns"/>,
+            t2.FNUMBER AS fnumber
+
+        FROM
+        T_STK_INVENTORY AS t1 <!-- 默认当前表别名t1 不要改动 -->
+        LEFT JOIN T_BD_MATERIAL t2 ON t1.FMATERIALID = t2.FMATERIALID
+        <include refid="where"/>
+        AND t1.FSTOCKLOCID = 0
+        <if test="reqVO.fnumber!=null  and reqVO.fnumber!=''">
+            AND t2.FNUMBER = #{reqVO.fnumber}
+        </if>
+        ORDER BY t1.FID ASC
+    </select>
+
+</mapper>
